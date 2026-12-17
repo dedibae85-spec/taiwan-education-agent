@@ -9,13 +9,25 @@
   <link rel="canonical" href="https://taiwan.dedibae.my.id/" />
 
   <!-- Open Graph / Preview WhatsApp & Media Sosial -->
-  <meta property="og:title" content="ULES Taiwan Study Bridge — Kuliah & Beasiswa di Taiwan" />
-  <meta property="og:description" content="Wujudkan kuliah & beasiswa di Taiwan bersama mentor langsung dari kampus Taiwan di bawah naungan Universal London English School (ULES)." />
+  <!-- PENTING: Upload file og-ules-taiwan.jpg (1200x630 px, disarankan < 300 KB) sejajar dengan index.html -->
+  <meta property="og:site_name" content="ULES Taiwan Study Bridge" />
+  <meta property="og:title" content="ULES Taiwan Study Bridge — Kuliah &amp; Beasiswa di Taiwan" />
+  <meta property="og:description" content="Wujudkan kuliah &amp; beasiswa di Taiwan bersama mentor langsung dari kampus Taiwan di bawah naungan Universal London English School (ULES)." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://taiwan.dedibae.my.id/" />
-  <meta property="og:image" content="https://taiwan.dedibae.my.id/logoules.png" />
+  <meta property="og:image" content="https://taiwan.dedibae.my.id/og-ules-taiwan.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ULES Taiwan Study Bridge — Pendampingan Kuliah dan Beasiswa ke Taiwan" />
   <meta property="og:locale" content="id_ID" />
-  <meta name="twitter:card" content="summary" />
+
+  <!-- Preview Kartu Besar (Twitter / X & Platform Pendukung) -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ULES Taiwan Study Bridge — Kuliah &amp; Beasiswa di Taiwan" />
+  <meta name="twitter:description" content="Pendampingan kuliah &amp; beasiswa ke Taiwan end-to-end bersama Universal London English School (ULES)." />
+  <meta name="twitter:image" content="https://taiwan.dedibae.my.id/og-ules-taiwan.jpg" />
+  <meta name="twitter:image:alt" content="ULES Taiwan Study Bridge — Pendampingan Kuliah dan Beasiswa ke Taiwan" />
 
   <link rel="icon" type="image/png" href="logoules.png" />
 
@@ -24,22 +36,82 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Structured Data (SEO) — tambahkan "streetAddress" jika alamat jalan lengkap sudah diisi -->
+  <!-- Structured Data (SEO): EducationalOrganization + FAQPage -->
+  <!-- Tambahkan "streetAddress" di dalam PostalAddress jika alamat jalan lengkap sudah diisi -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "EducationalOrganization",
-      "name": "Universal London English School (ULES) — Taiwan Study Bridge",
-      "url": "https://taiwan.dedibae.my.id/",
-      "logo": "https://taiwan.dedibae.my.id/logoules.png",
-      "email": "ulesplp@gmail.com",
-      "telephone": "+6285255889883",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Kota Palopo",
-        "addressRegion": "Sulawesi Selatan",
-        "addressCountry": "ID"
-      }
+      "@graph": [
+        {
+          "@type": "EducationalOrganization",
+          "@id": "https://taiwan.dedibae.my.id/#organization",
+          "name": "Universal London English School (ULES) — Taiwan Study Bridge",
+          "url": "https://taiwan.dedibae.my.id/",
+          "logo": "https://taiwan.dedibae.my.id/logoules.png",
+          "email": "ulesplp@gmail.com",
+          "telephone": "+6285255889883",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Kota Palopo",
+            "addressRegion": "Sulawesi Selatan",
+            "addressCountry": "ID"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://taiwan.dedibae.my.id/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Apakah wajib sudah lancar Bahasa Mandarin untuk mendaftar?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Tidak wajib di awal untuk program kelas internasional (English-taught). Anda dapat mendaftar menggunakan sertifikat kemampuan Bahasa Inggris (TOEFL/IELTS). Selama persiapan, ULES juga membantu pengenalan dasar Bahasa Mandarin untuk kebutuhan harian di Taiwan."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Bagaimana jika saya belum punya skor TOEFL atau IELTS?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Tidak masalah. Pilih opsi \"Belum punya / Ingin ikut kelas & tes di ULES\" di formulir asesmen awal agar tim kami dapat menjadwalkan tes prediksi dan program peningkatan skor melalui ekosistem kursus ULES sebelum periode pendaftaran kampus dibuka."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Bagaimana keamanan pembayaran dan kontrak layanan di ULES?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Seluruh layanan berada di bawah payung resmi Universal London English School (ULES) dengan dokumen Service Agreement yang merinci hak, kewajiban, serta ketentuan layanan. Transaksi diarahkan ke rekening resmi lembaga di Indonesia, dan untuk Paket 2 & 3 berlaku sistem termin DP 50% di awal serta pelunasan 50% setelah LoA terbit."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Apa saja biaya yang tidak termasuk dalam paket layanan?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Biaya paket merupakan jasa pendampingan dan persiapan di ULES. Biaya eksternal yang ditanggung terpisah oleh pendaftar meliputi tiket pesawat, biaya pendaftaran universitas (application fee), legalisir dan penerjemah tersumpah (sworn translator), serta biaya pembuatan visa pelajar di TETO."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Kapan sebaiknya saya mulai persiapan untuk Fall atau Spring Intake?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Idealnya beberapa bulan sebelum jadwal pendaftaran dibuka—untuk Fall Intake (masuk September, pendaftaran sekitar Januari–Maret/April) dan Spring Intake (masuk Februari, pendaftaran sekitar Agustus–Oktober)—agar Anda memiliki cukup waktu untuk meningkatkan skor bahasa dan menyempurnakan berkas beasiswa."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Apakah mahasiswa internasional di Taiwan boleh bekerja paruh waktu?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ya, Taiwan mengizinkan mahasiswa internasional bekerja paruh waktu secara legal selama mengantongi izin kerja resmi (work permit) dan mematuhi ketentuan jam kerja serta regulasi yang berlaku bagi pemegang visa pelajar di Taiwan."
+              }
+            }
+          ]
+        }
+      ]
     }
   </script>
 
@@ -199,6 +271,17 @@
     .section-head p {
       color: var(--text-muted);
       font-size: 1.02rem;
+    }
+
+    /* Kelas utilitas teks kecil berulang (pengganti inline style) */
+    .card-lead {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+    }
+
+    .label-optional {
+      font-weight: 400;
+      color: var(--text-muted);
     }
 
     /* Scroll reveal aman (hanya aktif saat JS siap) */
@@ -1601,6 +1684,17 @@
       box-shadow: var(--shadow-md);
     }
 
+    /* Honeypot anti-spam: tersembunyi dari manusia & screen reader */
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
     .form-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1657,6 +1751,22 @@
     .field.is-highlight select {
       border-color: var(--gold-500);
       box-shadow: 0 0 0 4px rgba(223, 160, 38, 0.22);
+    }
+
+    /* Validasi per kolom */
+    .field.is-invalid input,
+    .field.is-invalid select,
+    .field.is-invalid textarea {
+      border-color: #dc2626;
+      background-color: #fffafa;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+    }
+
+    .field-error {
+      font-size: 0.78rem;
+      color: #b91c1c;
+      font-weight: 500;
+      line-height: 1.35;
     }
 
     .field-hint {
@@ -1740,6 +1850,67 @@
       font-size: 0.92rem;
       color: var(--text-muted);
       margin-bottom: 20px;
+    }
+
+    /* Kartu Kode Tracker Otomatis */
+    .tracker-code-card {
+      background: linear-gradient(135deg, #ecf9f7 0%, #f0f9ff 100%);
+      border: 1.5px solid #99e2d8;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .tracker-code-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal-700);
+      margin-bottom: 6px;
+    }
+
+    .tracker-code-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .tracker-code-value {
+      font-family: "Plus Jakarta Sans", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      letter-spacing: 0.03em;
+    }
+
+    .btn-copy-code {
+      padding: 5px 11px;
+      font-size: 0.76rem;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      color: var(--navy-900);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .btn-copy-code:hover {
+      border-color: var(--navy-900);
+      background: var(--bg-page);
+    }
+
+    .tracker-code-meta {
+      font-size: 0.8rem;
+      color: var(--text-body);
+      margin-bottom: 0 !important;
     }
 
     .result-summary {
@@ -2071,7 +2242,8 @@
       .wa-float,
       .menu-toggle,
       .skip-link,
-      .nav-links {
+      .nav-links,
+      .hp-field {
         display: none !important;
       }
 
@@ -2390,7 +2562,7 @@
           <article class="step-card reveal">
             <div class="step-num">2</div>
             <h3>Kurasi Berkas &amp; Aplikasi</h3>
-            <p>Penyusunan Study Plan, Autobiography, surat rekomendasi, serta pendaftaran ke 2–3 kampus target (atau lebih pada paket VIP).</p>
+            <p>Penyusunan Study Plan, Autobiography, surat rekomendasi, serta pendaftaran hingga 3 kampus target (atau <span class="js-pkg3-quota">hingga 5 kampus</span> pada Paket VIP).</p>
           </article>
 
           <article class="step-card reveal">
@@ -2423,7 +2595,7 @@
           <article class="team-card reveal">
             <span class="team-pill">Tim Indonesia • Palopo &amp; Online</span>
             <h3>Persiapan Bahasa &amp; Rekrutmen</h3>
-            <p style="font-size:0.9rem; color:var(--text-muted);">Berfokus menyiapkan kesiapan akademik, dokumen, dan kompetensi bahasa sebelum pendaftaran dibuka.</p>
+            <p class="card-lead">Berfokus menyiapkan kesiapan akademik, dokumen, dan kompetensi bahasa sebelum pendaftaran dibuka.</p>
             <ul class="team-list">
               <li>
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
@@ -2443,7 +2615,7 @@
           <article class="team-card team-card--tw reveal">
             <span class="team-pill">Tim Taiwan • Operations &amp; Liaison</span>
             <h3>Insider Mentorship &amp; Landing Support</h3>
-            <p style="font-size:0.9rem; color:var(--text-muted);">Dipimpin langsung dari lingkungan akademik Taiwan dan didukung asisten mahasiswa Indonesia di lokasi.</p>
+            <p class="card-lead">Dipimpin langsung dari lingkungan akademik Taiwan dan didukung asisten mahasiswa Indonesia di lokasi.</p>
             <ul class="team-list">
               <li>
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
@@ -2505,7 +2677,7 @@
               <h3>Fall Intake</h3>
               <span class="intake-badge">Paling Banyak Beasiswa</span>
             </div>
-            <p style="font-size:0.92rem; color:var(--text-muted);">Gelombang penerimaan utama dengan pilihan jurusan dan kuota beasiswa pemerintah maupun kampus yang paling lengkap.</p>
+            <p class="card-lead">Gelombang penerimaan utama dengan pilihan jurusan dan kuota beasiswa pemerintah maupun kampus yang paling lengkap.</p>
             <div class="intake-meta">
               <div class="intake-box">
                 <span>Periode Masuk</span>
@@ -2523,7 +2695,7 @@
               <h3>Spring Intake</h3>
               <span class="intake-badge">Gelombang Kedua</span>
             </div>
-            <p style="font-size:0.92rem; color:var(--text-muted);">Pilihan ideal bagi mahasiswa yang ingin mengejar masuk kuliah awal tahun dengan persiapan berkas di pertengahan tahun sebelumnya.</p>
+            <p class="card-lead">Pilihan ideal bagi mahasiswa yang ingin mengejar masuk kuliah awal tahun dengan persiapan berkas di pertengahan tahun sebelumnya.</p>
             <div class="intake-meta">
               <div class="intake-box">
                 <span>Periode Masuk</span>
@@ -2644,7 +2816,7 @@
               <li><span class="feat-icon feat-icon--yes" aria-hidden="true">✓</span><span>TOEFL ULES: <strong>Termasuk + Akses Kelas Prep</strong></span></li>
               <li><span class="feat-icon feat-icon--yes" aria-hidden="true">✓</span><span>CV, Study Plan &amp; Autobiography: <strong>Proofreading &amp; Revisi Intensif</strong></span></li>
               <!-- Diatur otomatis dari CONFIG.paket3CampusQuota di bagian script -->
-              <li><span class="feat-icon feat-icon--yes" aria-hidden="true">✓</span><span>Aplikasi kampus &amp; beasiswa: <strong>Dibantu penuh (<span class="js-pkg3-quota">hingga 5 Kampus</span>)</strong></span></li>
+              <li><span class="feat-icon feat-icon--yes" aria-hidden="true">✓</span><span>Aplikasi kampus &amp; beasiswa: <strong>Dibantu penuh (<span class="js-pkg3-quota">hingga 5 kampus</span>)</strong></span></li>
               <li><span class="feat-icon feat-icon--yes" aria-hidden="true">✓</span><span>Latihan wawancara: <strong>2x Simulasi Interview</strong></span></li>
               <li><span class="feat-icon feat-icon--yes" aria-hidden="true">✓</span><span>Visa &amp; dokumen: <strong>Ya (Pendampingan Penuh)</strong></span></li>
               <li><span class="feat-icon feat-icon--yes" aria-hidden="true">✓</span><span>Penjemputan bandara: <strong>Termasuk (Taoyuan / Songshan)</strong></span></li>
@@ -2653,7 +2825,7 @@
 
             <div class="price-actions">
               <button type="button" class="btn btn--navy btn--full js-select-pkg" data-pkg="Paket 3: VIP Landing All-In (Rp 6.500.000)">Daftar Paket VIP</button>
-              <a href="#" class="btn btn--outline btn--full js-wa-link" data-wa-msg="Halo Admin ULES Taiwan Study Bridge, saya tertarik dengan *Paket 3: VIP Landing All-In (Rp 6.500.000)*. Mohon info detail kuota kampus & layanan landing Taiwan.">Tanya via WhatsApp</a>
+              <a href="#" class="btn btn--outline btn--full js-wa-link" data-wa-msg="Halo Admin ULES Taiwan Study Bridge, saya tertarik dengan *Paket 3: VIP Landing All-In (Rp 6.500.000)*. Mohon info jadwal pendaftaran & detail layanan landing Taiwan.">Tanya via WhatsApp</a>
             </div>
           </article>
         </div>
@@ -2755,7 +2927,7 @@
                   <td>Pengurusan Aplikasi Kampus &amp; Beasiswa</td>
                   <td>—</td>
                   <td>Dibantu penuh (hingga 3 kampus)</td>
-                  <td>Dibantu penuh (<span class="js-pkg3-quota">multi-kampus*</span>)</td>
+                  <td>Dibantu penuh (<span class="js-pkg3-quota">hingga 5 kampus</span>)</td>
                 </tr>
                 <tr>
                   <td>Latihan Wawancara Kampus/Beasiswa</td>
@@ -2795,8 +2967,8 @@
             </h4>
             <ul>
               <li><strong>Sistem Termin (Paket 2 &amp; 3):</strong> Pembayaran dapat dibagi menjadi <strong>DP 50%</strong> saat penandatanganan <em>Service Agreement</em> dan <strong>Pelunasan 50%</strong> setelah <em>Letter of Acceptance</em> (LoA) terbit.</li>
-              <li><strong>Biaya Eksternal (Exclude):</strong> Harga layanan di atas belum termasuk tiket pesawat, biaya pendaftaran universitas (<em>application fee</em>), biaya legalisir/penerjemah tersumpah (<em>sworn translator</em>), dan biaya pembuatan visa di TETO.</li>
-              <li id="paket3QuotaNote"><strong>*Kuota Kampus Paket 3:</strong> Konfirmasi jumlah maksimal kampus target pada saat penandatanganan <em>Service Agreement</em>.</li>
+              <li><strong>Biaya Eksternal (Exclude):</strong> Harga layanan di atas belum termasuk tiket pesawat, biaya pendaftaran universitas (<em>application fee</em>), legalisir/penerjemah tersumpah (<em>sworn translator</em>), dan biaya pembuatan visa di TETO.</li>
+              <li id="paket3QuotaNote" hidden><strong>*Kuota Kampus Paket 3:</strong> Konfirmasi jumlah maksimal kampus target pada saat penandatanganan <em>Service Agreement</em>.</li>
             </ul>
           </div>
 
@@ -2821,7 +2993,7 @@
         </div>
 
         <div class="faq-list reveal">
-          <details class="faq-item">
+          <details class="faq-item" name="ules-faq">
             <summary>
               <span>Apakah wajib sudah lancar Bahasa Mandarin untuk mendaftar?</span>
               <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -2829,7 +3001,7 @@
             <div class="faq-body">Tidak wajib di awal untuk program kelas internasional (<em>English-taught</em>). Anda dapat mendaftar menggunakan sertifikat kemampuan Bahasa Inggris (TOEFL/IELTS). Selama persiapan, ULES juga membantu pengenalan dasar Bahasa Mandarin untuk kebutuhan harian di Taiwan.</div>
           </details>
 
-          <details class="faq-item">
+          <details class="faq-item" name="ules-faq">
             <summary>
               <span>Bagaimana jika saya belum punya skor TOEFL atau IELTS?</span>
               <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -2837,7 +3009,7 @@
             <div class="faq-body">Tidak masalah. Pilih opsi <em>"Belum punya / Ingin ikut kelas &amp; tes di ULES"</em> di formulir asesmen awal agar tim kami dapat menjadwalkan tes prediksi dan program peningkatan skor melalui ekosistem kursus ULES sebelum periode pendaftaran kampus dibuka.</div>
           </details>
 
-          <details class="faq-item">
+          <details class="faq-item" name="ules-faq">
             <summary>
               <span>Bagaimana keamanan pembayaran dan kontrak layanan di ULES?</span>
               <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -2845,7 +3017,7 @@
             <div class="faq-body">Seluruh layanan berada di bawah payung resmi Universal London English School (ULES) dengan dokumen <em>Service Agreement</em> yang merinci hak, kewajiban, serta ketentuan layanan. Transaksi diarahkan ke rekening resmi lembaga di Indonesia, dan untuk Paket 2 &amp; 3 berlaku sistem termin DP 50% di awal serta pelunasan 50% setelah LoA terbit.</div>
           </details>
 
-          <details class="faq-item">
+          <details class="faq-item" name="ules-faq">
             <summary>
               <span>Apa saja biaya yang tidak termasuk dalam paket layanan?</span>
               <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -2853,7 +3025,7 @@
             <div class="faq-body">Biaya paket merupakan jasa pendampingan dan persiapan di ULES. Biaya eksternal yang ditanggung terpisah oleh pendaftar meliputi tiket pesawat, biaya pendaftaran universitas (<em>application fee</em>), legalisir dan penerjemah tersumpah (<em>sworn translator</em>), serta biaya pembuatan visa pelajar di TETO.</div>
           </details>
 
-          <details class="faq-item">
+          <details class="faq-item" name="ules-faq">
             <summary>
               <span>Kapan sebaiknya saya mulai persiapan untuk Fall atau Spring Intake?</span>
               <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -2861,7 +3033,7 @@
             <div class="faq-body">Idealnya beberapa bulan sebelum jadwal pendaftaran dibuka—untuk <strong>Fall Intake</strong> (masuk September, pendaftaran sekitar Januari–Maret/April) dan <strong>Spring Intake</strong> (masuk Februari, pendaftaran sekitar Agustus–Oktober)—agar Anda memiliki cukup waktu untuk meningkatkan skor bahasa dan menyempurnakan berkas beasiswa.</div>
           </details>
 
-          <details class="faq-item">
+          <details class="faq-item" name="ules-faq">
             <summary>
               <span>Apakah mahasiswa internasional di Taiwan boleh bekerja paruh waktu?</span>
               <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -2909,6 +3081,12 @@
 
         <div class="form-card reveal">
           <form id="assessmentForm" novalidate>
+            <!-- Honeypot anti-spam: dibiarkan kosong oleh pengguna asli -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="hpCompany">Perusahaan / Website (biarkan kosong)</label>
+              <input type="text" id="hpCompany" name="hp_company" tabindex="-1" autocomplete="off" />
+            </div>
+
             <div class="form-grid">
               <div class="field">
                 <label for="namaLengkap">Nama Lengkap <span class="req">*</span></label>
@@ -2987,7 +3165,7 @@
               </div>
 
               <div class="field field--full">
-                <label for="catatan">Target Jurusan / Pertanyaan Tambahan <span style="font-weight:400; color:var(--text-muted);">(Opsional)</span></label>
+                <label for="catatan">Target Jurusan / Pertanyaan Tambahan <span class="label-optional">(Opsional)</span></label>
                 <textarea id="catatan" name="catatan" placeholder="Contoh: Tertarik jurusan Pendidikan/Manajemen di area Hualien atau Taipei, atau ingin tanya jadwal kelas TOEFL."></textarea>
               </div>
             </div>
@@ -3011,13 +3189,26 @@
             <div class="result-icon" aria-hidden="true">
               <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             </div>
-            <h3>Asesmen Berhasil Disiapkan!</h3>
+            <h3 id="resultTitle">Asesmen Berhasil Disiapkan!</h3>
             <p id="resultSubtitle">Data Anda telah diteruskan ke sistem asesmen resmi ULES. Lanjutkan ke WhatsApp agar tim kami segera membalas dengan rekomendasi kampus &amp; beasiswa.</p>
+
+            <!-- Tampil otomatis saat server Apps Script mengembalikan Kode Aplikasi -->
+            <div class="tracker-code-card" id="trackerCodeCard" hidden>
+              <span class="tracker-code-label">Kode Aplikasi Anda</span>
+              <div class="tracker-code-row">
+                <strong class="tracker-code-value" id="resultTrackerCode">TW26-000</strong>
+                <button type="button" class="btn-copy-code" id="copyCodeBtn">Salin Kode</button>
+              </div>
+              <p class="tracker-code-meta">4 digit terakhir WhatsApp: <strong id="resultTrackerWa4">0000</strong> — simpan untuk melacak progres aplikasi Anda.</p>
+            </div>
 
             <div class="result-note" id="resultNote"></div>
             <div class="result-summary" id="resultSummary"></div>
 
             <div class="result-actions">
+              <a href="tracker.html" class="btn btn--navy btn--full" id="resultTrackerBtn" hidden>
+                Lacak Status di Tracker →
+              </a>
               <a href="#" class="btn btn--wa btn--full" id="resultWaBtn" target="_blank" rel="noopener noreferrer">
                 Kirim Ringkasan ke WhatsApp Admin
               </a>
@@ -3025,7 +3216,7 @@
               <button type="button" class="btn btn--outline btn--full" id="resetFormBtn">Isi Ulang Formulir</button>
             </div>
 
-            <p class="tracker-hint">Sudah menerima Kode Aplikasi dari admin? <a href="tracker.html">Lacak status di Tracker →</a></p>
+            <p class="tracker-hint" id="trackerHint">Sudah menerima Kode Aplikasi dari admin? <a href="tracker.html">Lacak status di Tracker →</a></p>
           </div>
         </div>
       </div>
@@ -3131,9 +3322,13 @@
       // 4. Alamat operasional (bisa dilengkapi nama jalan & nomor kantor)
       officeAddress: "Kota Palopo, Sulawesi Selatan",
 
-      // 5. Kuota kampus target Paket 3 (ubah ke angka pasti bila sudah ditetapkan, mis. "hingga 5 kampus")
-      //    Catatan kaki "*Kuota Kampus Paket 3" otomatis tersembunyi jika tanda * dihapus.
-      paket3CampusQuota: "hingga 5 kampus"
+      // 5. Kuota kampus target Paket 3 (mis. "hingga 5 kampus")
+      //    Catatan kaki "*Kuota Kampus Paket 3" otomatis tampil jika teks mengandung tanda *.
+      paket3CampusQuota: "hingga 5 kampus",
+
+      // 6. Pengaman anti-spam formulir
+      submitCooldownSec: 30, // jeda minimal antar pengiriman (detik)
+      minFillTimeMs: 2500    // waktu isi minimal sejak form dimuat/direset (ms)
     };
 
     const PACKAGE_PRICING = {
@@ -3157,6 +3352,28 @@
       return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
     }
 
+    async function copyPlainText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (err) {
+        try {
+          const temp = document.createElement("textarea");
+          temp.value = text;
+          temp.setAttribute("readonly", "");
+          temp.style.position = "absolute";
+          temp.style.left = "-9999px";
+          document.body.appendChild(temp);
+          temp.select();
+          const ok = document.execCommand("copy");
+          temp.remove();
+          return ok;
+        } catch (_) {
+          return false;
+        }
+      }
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       // Tahun footer
       const yearEl = document.getElementById("currentYear");
@@ -3177,7 +3394,7 @@
       });
       const pkg3QuotaNote = document.getElementById("paket3QuotaNote");
       if (pkg3QuotaNote) {
-        pkg3QuotaNote.style.display = String(CONFIG.paket3CampusQuota).includes("*") ? "" : "none";
+        pkg3QuotaNote.hidden = !String(CONFIG.paket3CampusQuota).includes("*");
       }
 
       // Inisialisasi semua tautan WhatsApp
@@ -3350,20 +3567,82 @@
         selectPackageInForm(simPaket.value, simStatus.value);
       });
 
-      // Penanganan submit formulir asesmen -> Google Sheets + WhatsApp
+      // Penanganan validasi, anti-spam & submit formulir asesmen -> Google Sheets (JSON CORS) + WhatsApp
       const form = document.getElementById("assessmentForm");
       const formError = document.getElementById("formError");
       const submitBtn = document.getElementById("submitBtn");
       const submitBtnText = document.getElementById("submitBtnText");
       const formResult = document.getElementById("formResult");
+      const resultTitle = document.getElementById("resultTitle");
       const resultSubtitle = document.getElementById("resultSubtitle");
+      const trackerCodeCard = document.getElementById("trackerCodeCard");
+      const resultTrackerCode = document.getElementById("resultTrackerCode");
+      const resultTrackerWa4 = document.getElementById("resultTrackerWa4");
+      const copyCodeBtn = document.getElementById("copyCodeBtn");
+      const resultTrackerBtn = document.getElementById("resultTrackerBtn");
       const resultNote = document.getElementById("resultNote");
       const resultSummary = document.getElementById("resultSummary");
       const resultWaBtn = document.getElementById("resultWaBtn");
       const copySummaryBtn = document.getElementById("copySummaryBtn");
       const resetFormBtn = document.getElementById("resetFormBtn");
+      const trackerHint = document.getElementById("trackerHint");
 
+      const namaEl = document.getElementById("namaLengkap");
+      const waEl = document.getElementById("nomorWa");
+      const jenjangEl = document.getElementById("jenjang");
+      const intakeEl = document.getElementById("targetIntake");
+      const jurusanEl = document.getElementById("jurusan");
+      const ipkEl = document.getElementById("ipk");
+      const skorEl = document.getElementById("skorBahasa");
+      const catatanEl = document.getElementById("catatan");
+      const hpEl = document.getElementById("hpCompany");
+
+      let formLoadedAt = Date.now();
       let lastPlainSummary = "";
+      let lastTrackerCode = "";
+      const defaultTrackerHintHtml = trackerHint.innerHTML;
+
+      const validationRules = [
+        {
+          el: namaEl,
+          check: (v) => v.length >= 2,
+          msg: "Nama lengkap wajib diisi (minimal 2 karakter)."
+        },
+        {
+          el: waEl,
+          check: (v) => {
+            if (!v) return false;
+            const digits = v.replace(/[^\d]/g, "");
+            return /^[\d+\-\s()]+$/.test(v) && digits.length >= 9 && digits.length <= 16;
+          },
+          msg: "Masukkan nomor WhatsApp aktif yang valid (9–16 digit angka)."
+        },
+        {
+          el: jenjangEl,
+          check: (v) => Boolean(v),
+          msg: "Pilih jenjang studi tujuan."
+        },
+        {
+          el: intakeEl,
+          check: (v) => Boolean(v),
+          msg: "Pilih target keberangkatan (intake)."
+        },
+        {
+          el: jurusanEl,
+          check: (v) => v.length >= 2,
+          msg: "Isi jurusan atau latar belakang pendidikan terakhir."
+        },
+        {
+          el: ipkEl,
+          check: (v) => Boolean(v),
+          msg: "Isi IPK atau nilai rata-rata rapor."
+        },
+        {
+          el: skorEl,
+          check: (v) => Boolean(v),
+          msg: "Pilih status skor TOEFL / IELTS Anda saat ini."
+        }
+      ];
 
       function showError(msg) {
         formError.textContent = msg;
@@ -3375,9 +3654,58 @@
         formError.classList.remove("show");
       }
 
+      function setFieldError(el, msg) {
+        const wrap = el.closest(".field");
+        if (!wrap) return;
+        const errId = `${el.id}-error`;
+        let errEl = document.getElementById(errId);
+        if (!errEl) {
+          errEl = document.createElement("span");
+          errEl.id = errId;
+          errEl.className = "field-error";
+          wrap.appendChild(errEl);
+        }
+        errEl.textContent = msg;
+        wrap.classList.add("is-invalid");
+        el.setAttribute("aria-invalid", "true");
+        el.setAttribute("aria-describedby", errId);
+      }
+
+      function clearFieldError(el) {
+        const wrap = el.closest(".field");
+        if (!wrap) return;
+        wrap.classList.remove("is-invalid");
+        el.removeAttribute("aria-invalid");
+        const errId = `${el.id}-error`;
+        const errEl = document.getElementById(errId);
+        if (errEl) errEl.remove();
+        if (el.getAttribute("aria-describedby") === errId) {
+          el.removeAttribute("aria-describedby");
+        }
+      }
+
+      function clearAllFieldErrors() {
+        validationRules.forEach(({ el }) => clearFieldError(el));
+      }
+
+      // Hapus penanda error saat pengguna mulai memperbaiki kolom
+      validationRules.forEach(({ el }) => {
+        const evtName = el.tagName === "SELECT" ? "change" : "input";
+        el.addEventListener(evtName, () => {
+          if (el.getAttribute("aria-invalid") === "true") {
+            clearFieldError(el);
+            if (!form.querySelector(".field.is-invalid")) {
+              clearError();
+            }
+          }
+        });
+      });
+
       function renderSummary(data) {
         resultSummary.innerHTML = "";
-        const rows = [
+        const rows = [];
+        if (data.kodeAplikasi) rows.push(["Kode Aplikasi", data.kodeAplikasi]);
+        rows.push(
           ["Nama", data.namaLengkap],
           ["WhatsApp", data.nomorWa],
           ["Jenjang", data.jenjang],
@@ -3387,7 +3715,7 @@
           ["Target Intake", data.targetIntake],
           ["Status Mitra / Alumni", data.statusMitra],
           ["Minat Paket", data.minatPaket]
-        ];
+        );
         if (data.catatan) rows.push(["Catatan / Target", data.catatan]);
 
         rows.forEach(([label, val]) => {
@@ -3402,40 +3730,13 @@
         });
       }
 
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        clearError();
-
-        const data = {
-          timestamp: new Date().toISOString(),
-          namaLengkap: document.getElementById("namaLengkap").value.trim(),
-          nomorWa: document.getElementById("nomorWa").value.trim(),
-          jenjang: document.getElementById("jenjang").value,
-          targetIntake: document.getElementById("targetIntake").value,
-          jurusan: document.getElementById("jurusan").value.trim(),
-          ipk: document.getElementById("ipk").value.trim(),
-          skorBahasa: document.getElementById("skorBahasa").value,
-          statusMitra: statusMitraSelect.value,
-          minatPaket: paketSelect.value,
-          catatan: document.getElementById("catatan").value.trim(),
-          sumber: window.location.hostname || "taiwan.dedibae.my.id"
-        };
-
-        // Validasi dasar
-        if (!data.namaLengkap || !data.nomorWa || !data.jenjang || !data.targetIntake || !data.jurusan || !data.ipk || !data.skorBahasa) {
-          showError("Mohon lengkapi seluruh kolom bertanda bintang (*) terlebih dahulu.");
-          return;
-        }
-        const digitsOnly = data.nomorWa.replace(/[^\d]/g, "");
-        if (digitsOnly.length < 9 || digitsOnly.length > 16) {
-          showError("Nomor WhatsApp belum valid. Pastikan Anda menuliskan nomor aktif (9–16 digit).");
-          return;
-        }
-
-        // Susun pesan WhatsApp & teks salinan
-        const waLines = [
+      function buildSummaryLines(data) {
+        const lines = [
           "Halo Admin ULES Taiwan Study Bridge, saya baru saja mengisi Formulir Asesmen Awal:",
-          "",
+          ""
+        ];
+        if (data.kodeAplikasi) lines.push(`• Kode Aplikasi: ${data.kodeAplikasi}`);
+        lines.push(
           `• Nama: ${data.namaLengkap}`,
           `• No. WA: ${data.nomorWa}`,
           `• Jenjang Tujuan: ${data.jenjang}`,
@@ -3445,12 +3746,113 @@
           `• Target Intake: ${data.targetIntake}`,
           `• Status Alumni/Mitra: ${data.statusMitra}`,
           `• Minat Paket: ${data.minatPaket}`
-        ];
-        if (data.catatan) waLines.push(`• Target / Catatan: ${data.catatan}`);
-        waLines.push("", "Mohon bantuannya untuk pemetaan peluang kampus & beasiswa. Terima kasih!");
+        );
+        if (data.catatan) lines.push(`• Target / Catatan: ${data.catatan}`);
+        lines.push("", "Mohon bantuannya untuk pemetaan peluang kampus & beasiswa. Terima kasih!");
+        return lines.join("\n");
+      }
 
-        lastPlainSummary = waLines.join("\n");
-        resultWaBtn.href = buildWaUrl(lastPlainSummary);
+      function restoreResultActions() {
+        resultWaBtn.hidden = false;
+        copySummaryBtn.hidden = false;
+        trackerHint.innerHTML = defaultTrackerHintHtml;
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearError();
+        clearAllFieldErrors();
+
+        // 1. Cek honeypot anti-spam: bila terisi, hentikan diam-diam tanpa kirim ke server
+        if (hpEl && hpEl.value.trim() !== "") {
+          form.style.display = "none";
+          resultTitle.textContent = "Terima Kasih!";
+          resultSubtitle.textContent = "Permintaan Anda telah diproses.";
+          trackerCodeCard.hidden = true;
+          resultTrackerBtn.hidden = true;
+          resultWaBtn.hidden = true;
+          copySummaryBtn.hidden = true;
+          resultNote.classList.remove("show");
+          resultSummary.innerHTML = "";
+          trackerHint.textContent = "";
+          formResult.classList.add("show");
+          return;
+        }
+
+        // 2. Validasi seluruh kolom wajib + fokus otomatis ke kolom pertama yang salah
+        let firstInvalidEl = null;
+        let firstInvalidMsg = "";
+        let invalidCount = 0;
+
+        validationRules.forEach(({ el, check, msg }) => {
+          const val = el.value.trim();
+          if (!check(val)) {
+            setFieldError(el, msg);
+            invalidCount += 1;
+            if (!firstInvalidEl) {
+              firstInvalidEl = el;
+              firstInvalidMsg = msg;
+            }
+          }
+        });
+
+        if (firstInvalidEl) {
+          showError(
+            invalidCount === 1
+              ? firstInvalidMsg
+              : `Mohon periksa kembali ${invalidCount} kolom yang ditandai merah.`
+          );
+          firstInvalidEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(() => firstInvalidEl.focus({ preventScroll: true }), 260);
+          return;
+        }
+
+        // 3. Cek waktu isi minimal (time-trap anti-bot)
+        if (Date.now() - formLoadedAt < CONFIG.minFillTimeMs) {
+          showError("Pengiriman terdeteksi terlalu cepat. Mohon periksa kembali data Anda lalu kirim ulang.");
+          return;
+        }
+
+        const data = {
+          timestamp: new Date().toISOString(),
+          namaLengkap: namaEl.value.trim(),
+          nomorWa: waEl.value.trim(),
+          jenjang: jenjangEl.value,
+          targetIntake: intakeEl.value,
+          jurusan: jurusanEl.value.trim(),
+          ipk: ipkEl.value.trim(),
+          skorBahasa: skorEl.value,
+          statusMitra: statusMitraSelect.value,
+          minatPaket: paketSelect.value,
+          catatan: catatanEl.value.trim(),
+          sumber: window.location.hostname || "taiwan.dedibae.my.id",
+          hp_company: "" // dikirim kosong agar Apps Script juga dapat memverifikasi webhook langsung
+        };
+
+        const digitsOnly = data.nomorWa.replace(/[^\d]/g, "");
+
+        // 4. Cek cooldown & duplikat cepat (sessionStorage)
+        const now = Date.now();
+        let lastSubmitAt = 0;
+        let lastFingerprint = "";
+        try {
+          lastSubmitAt = Number(sessionStorage.getItem("ules_last_submit_at") || 0);
+          lastFingerprint = sessionStorage.getItem("ules_last_submit_fp") || "";
+        } catch (_) {}
+
+        const waitSec = Math.ceil((CONFIG.submitCooldownSec * 1000 - (now - lastSubmitAt)) / 1000);
+        if (lastSubmitAt > 0 && waitSec > 0) {
+          showError(`Data baru saja dikirim. Mohon tunggu ${waitSec} detik sebelum mengirim ulang.`);
+          return;
+        }
+
+        const currentFp = [data.namaLengkap, digitsOnly, data.jenjang, data.targetIntake, data.minatPaket]
+          .join("|")
+          .toLowerCase();
+        if (currentFp && currentFp === lastFingerprint && (now - lastSubmitAt) < 120000) {
+          showError("Profil asesmen yang sama sudah baru saja dikirim. Silakan ubah data jika ada pembaruan atau tunggu beberapa saat.");
+          return;
+        }
 
         // State loading
         submitBtn.disabled = true;
@@ -3461,23 +3863,61 @@
         submitBtn.prepend(spinner);
 
         let sheetStatus = "not-configured";
+        let trackerCode = "";
+        let wa4 = digitsOnly.slice(-4);
+        let serverErrorMsg = "";
         const webhookUrl = CONFIG.googleSheetWebhookUrl.trim();
 
         if (webhookUrl && webhookUrl.startsWith("https://script.google.com/")) {
           const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 12000);
+          const timer = setTimeout(() => controller.abort(), 15000);
           try {
-            // text/plain + no-cors agar bebas kendala preflight CORS di GitHub Pages
-            await fetch(webhookUrl, {
+            // Simple request (text/plain) bebas CORS preflight sehingga respons JSON Apps Script bisa dibaca langsung
+            const response = await fetch(webhookUrl, {
               method: "POST",
-              mode: "no-cors",
               headers: { "Content-Type": "text/plain;charset=utf-8" },
               body: JSON.stringify(data),
+              redirect: "follow",
               signal: controller.signal
             });
-            sheetStatus = "sent";
+
+            const rawText = await response.text();
+            let respJson = null;
+            try {
+              respJson = JSON.parse(rawText);
+            } catch (_) {}
+
+            if (!response.ok) {
+              sheetStatus = "server-error";
+            } else if (
+              respJson &&
+              (respJson.ok === false || respJson.success === false || respJson.status === "error")
+            ) {
+              sheetStatus = "server-error";
+              if (respJson.message || respJson.error) {
+                serverErrorMsg = String(respJson.message || respJson.error).slice(0, 140);
+              }
+            } else {
+              const rawCode = respJson && (
+                respJson.kodeAplikasi ??
+                respJson.kode ??
+                respJson.appCode ??
+                respJson.trackerCode ??
+                respJson.id ??
+                (respJson.data && (respJson.data.kodeAplikasi ?? respJson.data.id))
+              );
+              const candidateCode = rawCode != null ? String(rawCode).trim() : "";
+              if (/^[A-Za-z0-9_-]{3,32}$/.test(candidateCode)) {
+                trackerCode = candidateCode;
+              }
+              if (respJson && respJson.wa4 != null) {
+                const respWa4 = String(respJson.wa4).replace(/[^\d]/g, "").slice(-4);
+                if (respWa4.length === 4) wa4 = respWa4;
+              }
+              sheetStatus = trackerCode ? "sent-with-code" : "sent";
+            }
           } catch (err) {
-            sheetStatus = "failed";
+            sheetStatus = (err && err.name === "AbortError") ? "timeout" : "failed";
           } finally {
             clearTimeout(timer);
           }
@@ -3488,16 +3928,59 @@
         submitBtn.disabled = false;
         submitBtnText.textContent = "Kirim Formulir Asesmen Awal";
 
-        // Tampilkan hasil
+        // Simpan jejak pengiriman hanya jika request berhasil masuk server
+        if (sheetStatus === "sent-with-code" || sheetStatus === "sent") {
+          try {
+            sessionStorage.setItem("ules_last_submit_at", String(Date.now()));
+            sessionStorage.setItem("ules_last_submit_fp", currentFp);
+          } catch (_) {}
+        }
+
+        // Lengkapi Kode Aplikasi bila server mengembalikannya
+        data.kodeAplikasi = trackerCode;
+        lastTrackerCode = trackerCode;
+        lastPlainSummary = buildSummaryLines(data);
+        resultWaBtn.href = buildWaUrl(lastPlainSummary);
+        restoreResultActions();
         renderSummary(data);
+
+        // Reset state kartu kode & catatan
+        trackerCodeCard.hidden = true;
+        resultTrackerBtn.hidden = true;
         resultNote.classList.remove("show");
-        if (sheetStatus === "sent") {
-          resultSubtitle.textContent = "Data Anda telah diteruskan ke sistem asesmen resmi ULES. Klik tombol WhatsApp di bawah agar tim kami segera membalas dengan rekomendasi kampus & beasiswa.";
+
+        if (sheetStatus === "sent-with-code") {
+          const trackerUrl = `tracker.html?id=${encodeURIComponent(trackerCode)}&wa4=${encodeURIComponent(wa4)}`;
+          resultTitle.textContent = "Asesmen Berhasil Terkirim!";
+          resultSubtitle.textContent = "Data Anda telah tersimpan di sistem resmi ULES. Simpan Kode Aplikasi di bawah untuk memantau progres secara langsung, lalu lanjutkan konfirmasi ke WhatsApp.";
+          resultTrackerCode.textContent = trackerCode;
+          resultTrackerWa4.textContent = wa4;
+          resultTrackerBtn.href = trackerUrl;
+          trackerCodeCard.hidden = false;
+          resultTrackerBtn.hidden = false;
+          trackerHint.textContent = "Tautan Tracker di atas bisa dibuka kembali kapan saja untuk melihat pembaruan status aplikasi Anda.";
+        } else if (sheetStatus === "sent") {
+          resultTitle.textContent = "Asesmen Berhasil Terkirim!";
+          resultSubtitle.textContent = "Data Anda telah diteruskan ke sistem asesmen resmi ULES. Klik tombol WhatsApp di bawah agar tim kami segera membalas dengan rekomendasi kampus & Kode Aplikasi.";
+        } else if (sheetStatus === "server-error") {
+          resultTitle.textContent = "Asesmen Berhasil Disiapkan!";
+          resultSubtitle.textContent = "Server asesmen sedang mengalami kendala saat memproses data, namun ringkasan Anda sudah siap dikirim langsung ke WhatsApp Admin.";
+          resultNote.textContent = serverErrorMsg
+            ? `Catatan sistem: ${serverErrorMsg}. Silakan klik tombol WhatsApp di bawah agar data tetap diterima tim ULES.`
+            : "Catatan: Tekan tombol WhatsApp di bawah (atau salin ringkasan) agar data Anda tetap langsung diterima tim ULES.";
+          resultNote.classList.add("show");
+        } else if (sheetStatus === "timeout") {
+          resultTitle.textContent = "Asesmen Berhasil Disiapkan!";
+          resultSubtitle.textContent = "Koneksi ke server asesmen melebihi batas waktu, namun ringkasan Anda sudah siap dikirim langsung ke WhatsApp Admin.";
+          resultNote.textContent = "Catatan: Tekan tombol WhatsApp di bawah (atau salin ringkasan) agar data Anda tetap langsung diterima tim ULES.";
+          resultNote.classList.add("show");
         } else if (sheetStatus === "failed") {
-          resultSubtitle.textContent = "Koneksi ke server asesmen sedang lambat atau terganggu, namun ringkasan Anda sudah siap dikirim langsung ke WhatsApp Admin.";
+          resultTitle.textContent = "Asesmen Berhasil Disiapkan!";
+          resultSubtitle.textContent = "Koneksi ke server asesmen sedang terganggu, namun ringkasan Anda sudah siap dikirim langsung ke WhatsApp Admin.";
           resultNote.textContent = "Catatan: Tekan tombol WhatsApp di bawah (atau salin ringkasan) agar data Anda tetap langsung diterima tim ULES.";
           resultNote.classList.add("show");
         } else {
+          resultTitle.textContent = "Asesmen Berhasil Disiapkan!";
           resultSubtitle.textContent = "Ringkasan asesmen Anda sudah siap. Klik tombol WhatsApp di bawah untuk mengirimkannya langsung ke Admin ULES.";
           resultNote.textContent = "Info setup admin: URL Google Apps Script belum diisi pada variabel CONFIG.googleSheetWebhookUrl.";
           resultNote.classList.add("show");
@@ -3508,29 +3991,33 @@
         formResult.scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
 
+      copyCodeBtn.addEventListener("click", async () => {
+        if (!lastTrackerCode) return;
+        const originalText = copyCodeBtn.textContent;
+        const ok = await copyPlainText(lastTrackerCode);
+        copyCodeBtn.textContent = ok ? "Disalin ✓" : "Gagal";
+        setTimeout(() => { copyCodeBtn.textContent = originalText; }, 2000);
+      });
+
       copySummaryBtn.addEventListener("click", async () => {
         if (!lastPlainSummary) return;
         const originalText = copySummaryBtn.textContent;
-        try {
-          await navigator.clipboard.writeText(lastPlainSummary);
-          copySummaryBtn.textContent = "Ringkasan Berhasil Disalin ✓";
-        } catch (err) {
-          const temp = document.createElement("textarea");
-          temp.value = lastPlainSummary;
-          document.body.appendChild(temp);
-          temp.select();
-          document.execCommand("copy");
-          temp.remove();
-          copySummaryBtn.textContent = "Ringkasan Berhasil Disalin ✓";
-        }
+        const ok = await copyPlainText(lastPlainSummary);
+        copySummaryBtn.textContent = ok ? "Ringkasan Berhasil Disalin ✓" : "Gagal menyalin teks";
         setTimeout(() => { copySummaryBtn.textContent = originalText; }, 2200);
       });
 
       resetFormBtn.addEventListener("click", () => {
         form.reset();
         clearError();
+        clearAllFieldErrors();
         updateMitraAlert();
+        formLoadedAt = Date.now();
         lastPlainSummary = "";
+        lastTrackerCode = "";
+        trackerCodeCard.hidden = true;
+        resultTrackerBtn.hidden = true;
+        restoreResultActions();
         formResult.classList.remove("show");
         form.style.display = "block";
       });
