@@ -204,6 +204,10 @@
       outline-offset: 2px;
     }
 
+    #resultTitle:focus:not(:focus-visible) {
+      outline: none;
+    }
+
     /* Skip link aksesibilitas */
     .skip-link {
       position: absolute;
@@ -2248,10 +2252,15 @@
     /* Menu hamburger aktif lebih awal agar 6 tautan + CTA tidak berdesakan di tablet */
     @media (max-width: 920px) {
       .nav-links {
-        position: fixed;
-        top: var(--header-h);
+        position: absolute;
+        top: 100%;
         left: 0;
         right: 0;
+        max-height: calc(100vh - var(--header-h));
+        max-height: calc(100dvh - var(--header-h));
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        z-index: 99;
         background: #ffffff;
         flex-direction: column;
         align-items: stretch;
@@ -3381,7 +3390,7 @@
             <div class="result-icon" aria-hidden="true">
               <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             </div>
-            <h3 id="resultTitle">Asesmen Berhasil Disiapkan!</h3>
+            <h3 id="resultTitle" tabindex="-1">Asesmen Berhasil Disiapkan!</h3>
             <p id="resultSubtitle">Data Anda telah diteruskan ke sistem asesmen resmi ULES. Lanjutkan ke WhatsApp agar tim kami segera membalas dengan rekomendasi kampus &amp; beasiswa.</p>
 
             <!-- Tampil otomatis saat server Apps Script mengembalikan Kode Aplikasi -->
@@ -3537,6 +3546,10 @@
         currency: "IDR",
         maximumFractionDigits: 0
       }).format(value);
+    }
+
+    function cleanErrorMsg(msg) {
+      return String(msg || "").trim().replace(/\.+$/, "");
     }
 
     function buildWaUrl(message) {
@@ -3707,6 +3720,22 @@
       let currentStep = 1;
 
       function selectPackageInForm(pkgName, statusValue) {
+        const formEl = document.getElementById("assessmentForm");
+        const formResultEl = document.getElementById("formResult");
+        const formErrorEl = document.getElementById("formError");
+
+        // Tampilkan kembali formulir jika sebelumnya tersembunyi karena kartu hasil
+        if (formResultEl && formResultEl.classList.contains("show")) {
+          formResultEl.classList.remove("show");
+        }
+        if (formEl && getComputedStyle(formEl).display === "none") {
+          formEl.style.display = "block";
+        }
+        if (formErrorEl) {
+          formErrorEl.textContent = "";
+          formErrorEl.classList.remove("show");
+        }
+
         if (formMoreDetails) formMoreDetails.open = true;
         if (paketSelect && pkgName) {
           paketSelect.value = pkgName;
@@ -4088,6 +4117,7 @@
           resultSummary.innerHTML = "";
           trackerHint.textContent = "";
           formResult.classList.add("show");
+          if (resultTitle) resultTitle.focus({ preventScroll: true });
           return;
         }
 
@@ -4164,6 +4194,7 @@
         let trackerCode = "";
         let wa4 = digitsOnly.slice(-4);
         let serverErrorMsg = "";
+        let serverErrorCode = "";
         const webhookUrl = CONFIG.googleSheetWebhookUrl.trim();
 
         if (webhookUrl && webhookUrl.startsWith("https://script.google.com/")) {
@@ -4191,9 +4222,18 @@
               respJson &&
               (respJson.ok === false || respJson.success === false || respJson.status === "error")
             ) {
-              sheetStatus = "server-error";
+              serverErrorCode = respJson.code ? String(respJson.code).toUpperCase().trim() : "";
               if (respJson.message || respJson.error) {
-                serverErrorMsg = String(respJson.message || respJson.error).slice(0, 140);
+                serverErrorMsg = cleanErrorMsg(respJson.message || respJson.error).slice(0, 140);
+              }
+              if (
+                serverErrorCode === "VALIDATION" ||
+                serverErrorCode === "RATE_LIMIT" ||
+                serverErrorCode === "DUPLICATE"
+              ) {
+                sheetStatus = "client-error";
+              } else {
+                sheetStatus = "server-error";
               }
             } else {
               const rawCode = respJson && (
@@ -4225,6 +4265,16 @@
         spinner.remove();
         submitBtn.disabled = false;
         submitBtnText.textContent = "Kirim Formulir Asesmen Awal";
+
+        // Error validasi/cooldown/duplikat dari server: biarkan formulir tetap terbuka
+        if (sheetStatus === "client-error") {
+          const msg = serverErrorMsg
+            ? `${serverErrorMsg}.`
+            : "Data belum dapat diproses. Mohon periksa kembali isian Anda.";
+          showError(msg);
+          formError.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          return;
+        }
 
         // Simpan jejak pengiriman hanya jika request berhasil masuk server
         if (sheetStatus === "sent-with-code" || sheetStatus === "sent") {
@@ -4287,6 +4337,7 @@
         form.style.display = "none";
         formResult.classList.add("show");
         formResult.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        if (resultTitle) resultTitle.focus({ preventScroll: true });
       });
 
       copyCodeBtn.addEventListener("click", async () => {
