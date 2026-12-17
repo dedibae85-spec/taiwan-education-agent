@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tracker Status Aplikasi — ULES Taiwan Study Bridge</title>
+  <meta name="description" content="Cek progres aplikasi kuliah & beasiswa Taiwan Anda secara real-time di ULES Taiwan Study Bridge (Review → Translate → Submitted → LoA)." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0b1f3a" />
+  <link rel="icon" type="image/png" href="logoules.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy-950: #071426;
+      --navy-900: #0b1f3a;
+      --navy-800: #122e52;
+      --navy-700: #1b4170;
+      --teal-700: #0f6e68;
+      --teal-600: #0f827a;
+      --teal-50: #ecf9f7;
+      --gold-600: #c28518;
+      --gold-500: #dfa026;
+      --gold-400: #f1ba4b;
+      --gold-50: #fef8ea;
+      --wa-green: #16a34a;
+      --wa-green-dark: #15803d;
+
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+
+      --shadow-sm: 0 2px 10px rgba(11, 31, 58, 0.05);
+      --shadow-md: 0 14px 36px rgba(11, 31, 58, 0.09);
+      --container: 920px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text-main);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; font-size: inherit; }
+
+    :focus-visible { outline: 2.5px solid var(--teal-600); outline-offset: 2px; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.95);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 10px;
+    }
+
+    .brand { display: inline-flex; align-items: center; gap: 11px; }
+    .brand-logo { width: 40px; height: 40px; object-fit: contain; border-radius: 9px; }
+    .brand-logo-fallback {
+      display: none;
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+      border: 1.5px solid var(--gold-400); color: #ffffff;
+      align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-text strong {
+      display: block; font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.98rem; font-weight: 800; color: var(--navy-900); line-height: 1.15;
+    }
+    .brand-text span {
+      display: block; font-size: 0.72rem; font-weight: 600; color: var(--teal-700);
+    }
+
+    .back-link {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 14px; border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong); background: #ffffff;
+      font-size: 0.86rem; font-weight: 600; color: var(--navy-900);
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .back-link:hover { background: var(--bg-subtle); border-color: var(--navy-900); }
+
+    /* Hero Banner */
+    .hero {
+      background:
+        radial-gradient(circle at 86% 18%, rgba(15, 130, 122, 0.32), transparent 38%),
+        linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 60%, #0f304f 100%);
+      color: #ffffff;
+      padding-block: 48px 82px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 14px; border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(241, 186, 75, 0.45);
+      color: var(--gold-400);
+      font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      color: #ffffff;
+      font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: rgba(226, 232, 240, 0.88);
+      max-width: 580px;
+      margin-inline: auto;
+      font-size: 0.96rem;
+    }
+
+    /* Main Content */
+    main { flex: 1; padding-bottom: 64px; }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 28px;
+    }
+
+    .lookup-card {
+      margin-top: -46px;
+      margin-bottom: 24px;
+    }
+
+    .lookup-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr auto;
+      gap: 14px;
+      align-items: end;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 0.84rem; font-weight: 700; color: var(--navy-900); }
+    .field input {
+      width: 100%; padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-main); background: #ffffff;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .field input:focus {
+      outline: none; border-color: var(--teal-600);
+      box-shadow: 0 0 0 3.5px rgba(15, 130, 122, 0.14);
+    }
+
+    .helper-row {
+      margin-top: 12px;
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: var(--radius-sm);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700; font-size: 0.93rem;
+      border: 1.5px solid transparent; cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn:disabled { opacity: 0.72; cursor: wait; }
+    .btn--gold {
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+      color: var(--navy-950);
+      box-shadow: 0 8px 20px rgba(223, 160, 38, 0.28);
+    }
+    .btn--gold:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn--wa { background: var(--wa-green); color: #ffffff; }
+    .btn--wa:hover { background: var(--wa-green-dark); }
+    .btn--outline { background: #ffffff; color: var(--navy-900); border-color: var(--border-strong); }
+    .btn--outline:hover { border-color: var(--navy-900); background: var(--bg-page); }
+
+    .alert {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 0.87rem;
+      font-weight: 500;
+    }
+    .alert.show { display: block; }
+    .alert--error { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; }
+    .alert--warn { background: var(--gold-50); border: 1px solid #f3d693; color: #854d0e; }
+
+    /* Result Card */
+    .result-card { display: none; }
+    .result-card.show { display: block; }
+
+    .result-head {
+      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .code-tag {
+      font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--text-muted); margin-bottom: 4px;
+    }
+
+    .result-head h2 { font-size: 1.4rem; font-weight: 800; color: var(--navy-900); }
+
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 14px; border-radius: var(--radius-pill);
+      font-size: 0.83rem; font-weight: 700;
+      background: var(--teal-50); color: var(--teal-700);
+      border: 1px solid #bce8e2;
+      white-space: nowrap;
+    }
+    .status-badge--warn { background: var(--gold-50); color: #92400e; border-color: #f3d693; }
+    .status-badge--done { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+
+    /* Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 26px;
+      position: relative;
+    }
+
+    .step {
+      background: var(--bg-page);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 14px;
+      text-align: center;
+      position: relative;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .step-circle {
+      width: 36px; height: 36px; border-radius: 50%;
+      margin: 0 auto 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.9rem; font-weight: 800;
+      background: var(--bg-subtle); color: var(--text-muted);
+      border: 2px solid var(--border-strong);
+    }
+
+    .step strong {
+      display: block; font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.94rem; color: var(--text-muted); margin-bottom: 3px;
+    }
+
+    .step span { display: block; font-size: 0.77rem; color: var(--text-muted); line-height: 1.35; }
+
+    .step.is-done {
+      background: var(--teal-50);
+      border-color: #99d9d2;
+    }
+    .step.is-done .step-circle {
+      background: var(--teal-600); border-color: var(--teal-600); color: #ffffff;
+    }
+    .step.is-done strong { color: var(--teal-700); }
+
+    .step.is-current {
+      background: #fffdf7;
+      border-color: var(--gold-500);
+      box-shadow: 0 8px 20px rgba(223, 160, 38, 0.16);
+    }
+    .step.is-current .step-circle {
+      background: var(--gold-500); border-color: var(--gold-500); color: var(--navy-950);
+    }
+    .step.is-current strong { color: var(--navy-900); }
+
+    .step.is-alert {
+      background: #fffbeb;
+      border-color: #f59e0b;
+    }
+    .step.is-alert .step-circle {
+      background: #f59e0b; border-color: #f59e0b; color: #ffffff;
+    }
+
+    /* Detail Grid */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .detail-item {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+    }
+    .detail-item span {
+      display: block; font-size: 0.74rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+    .detail-item strong {
+      font-size: 0.94rem; color: var(--navy-900); overflow-wrap: anywhere;
+    }
+
+    .note-panel {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: var(--radius-sm);
+      padding: 15px 17px;
+      margin-bottom: 22px;
+    }
+    .note-panel h4 {
+      font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.03em;
+      color: #0369a1; margin-bottom: 4px;
+    }
+    .note-panel p { font-size: 0.92rem; color: var(--text-main); }
+
+    .result-actions {
+      display: flex; flex-wrap: wrap; gap: 12px;
+    }
+    .result-actions .btn { flex: 1; min-width: 210px; }
+
+    /* Guide box */
+    .guide-card {
+      margin-top: 22px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      font-size: 0.88rem;
+      color: var(--text-body);
+    }
+    .guide-card h3 { font-size: 0.98rem; margin-bottom: 8px; }
+    .guide-card ul { padding-left: 18px; display: grid; gap: 5px; }
+
+    /* Footer */
+    footer {
+      background: var(--navy-950);
+      color: rgba(203, 213, 225, 0.85);
+      padding-block: 24px;
+      font-size: 0.82rem;
+    }
+    .foot-inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .foot-links a:hover { color: var(--gold-400); }
+
+    .spinner {
+      width: 16px; height: 16px;
+      border: 2.5px solid rgba(7, 20, 38, 0.25);
+      border-top-color: var(--navy-950);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 768px) {
+      .lookup-grid { grid-template-columns: 1fr; }
+      .stepper { grid-template-columns: 1fr; }
+      .step { display: flex; align-items: center; text-align: left; gap: 14px; }
+      .step-circle { margin: 0; flex-shrink: 0; }
+      .detail-grid { grid-template-columns: 1fr; }
+      .card { padding: 20px 18px; }
+      .back-link span { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img
+          src="logoules.png"
+          alt="Logo ULES"
+          class="brand-logo"
+          width="40"
+          height="40"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <div class="brand-logo-fallback" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>ULES Taiwan</strong>
+          <span>Tracker Status Aplikasi</span>
+        </div>
+      </a>
+
+      <a href="index.html" class="back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        <span>Kembali ke Beranda</span>
+      </a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Real-Time Tracking</span>
+      <h1>Lacak Status Aplikasi Taiwan Anda</h1>
+      <p>Pantau tahapan pendampingan Anda mulai dari <strong>Review</strong>, <strong>Translate</strong>, <strong>Submitted</strong>, hingga penerbitan <strong>LoA</strong> secara transparan.</p>
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+      <!-- Form Pencarian -->
+      <section class="card lookup-card" aria-label="Formulir Lacak Status">
+        <form id="trackForm" novalidate>
+          <div class="lookup-grid">
+            <div class="field">
+              <label for="kodeInput">Kode Aplikasi</label>
+              <input type="text" id="kodeInput" placeholder="Contoh: TW26-001" autocomplete="off" required />
+            </div>
+
+            <div class="field">
+              <label for="wa4Input">4 Digit Terakhir Nomor WhatsApp</label>
+              <input type="text" id="wa4Input" placeholder="Contoh: 7890" inputmode="numeric" maxlength="4" autocomplete="off" required />
+            </div>
+
+            <button type="submit" class="btn btn--gold" id="checkBtn">
+              <span id="checkBtnText">Cek Status</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="helper-row">
+          <span>Kode Aplikasi dikirim Admin ULES melalui WhatsApp setelah formulir asesmen / kontrak diverifikasi.</span>
+          <a href="#" id="askCodeLink" style="color:var(--teal-700); font-weight:600;">Lupa Kode Aplikasi?</a>
+        </div>
+
+        <div class="alert alert--error" id="errorBox" role="alert"></div>
+      </section>
+
+      <!-- Hasil Tracking -->
+      <section class="card result-card" id="resultCard" aria-live="polite">
+        <div class="result-head">
+          <div>
+            <div class="code-tag" id="resKode">TW26-001</div>
+            <h2 id="resNama">Andi P.</h2>
+          </div>
+          <span class="status-badge" id="resBadge">Review</span>
+        </div>
+
+        <div class="alert alert--warn" id="specialNotice" style="margin-top:0; margin-bottom:20px;"></div>
+
+        <!-- 4 Tahap Utama -->
+        <div class="stepper" id="stepper" aria-label="Tahapan Aplikasi">
+          <div class="step" data-step="0">
+            <div class="step-circle">1</div>
+            <div>
+              <strong>Review</strong>
+              <span>Pengecekan profil, jurusan &amp; berkas</span>
+            </div>
+          </div>
+          <div class="step" data-step="1">
+            <div class="step-circle">2</div>
+            <div>
+              <strong>Translate</strong>
+              <span>Penyusunan &amp; terjemahan dokumen</span>
+            </div>
+          </div>
+          <div class="step" data-step="2">
+            <div class="step-circle">3</div>
+            <div>
+              <strong>Submitted</strong>
+              <span>Berkas dikirim ke portal kampus</span>
+            </div>
+          </div>
+          <div class="step" data-step="3">
+            <div class="step-circle">4</div>
+            <div>
+              <strong>LoA</strong>
+              <span>Hasil seleksi &amp; surat penerimaan</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-grid">
+          <div class="detail-item">
+            <span>Jenjang Tujuan</span>
+            <strong id="resJenjang">-</strong>
+          </div>
+          <div class="detail-item">
+            <span>Target Intake</span>
+            <strong id="resIntake">-</strong>
+          </div>
+          <div class="detail-item">
+            <span>Paket Layanan</span>
+            <strong id="resPaket">-</strong>
+          </div>
+          <div class="detail-item">
+            <span>Kampus Target</span>
+            <strong id="resKampus">Sedang dikurasi</strong>
+          </div>
+          <div class="detail-item" style="grid-column: 1 / -1;">
+            <span>Terakhir Diperbarui</span>
+            <strong id="resUpdated">-</strong>
+          </div>
+        </div>
+
+        <div class="note-panel">
+          <h4>Catatan Progres dari Tim ULES</h4>
+          <p id="resCatatan">-</p>
+        </div>
+
+        <div class="result-actions">
+          <a href="#" class="btn btn--wa" id="waFollowUpBtn" target="_blank" rel="noopener noreferrer">Tanya Admin tentang Status Ini</a>
+          <button type="button" class="btn btn--outline" id="copyLinkBtn">Salin Tautan Tracking</button>
+        </div>
+      </section>
+
+      <!-- Penjelasan singkat tahap -->
+      <section class="guide-card">
+        <h3>Arti Tahapan Status</h3>
+        <ul>
+          <li><strong>Review:</strong> Tim ULES memeriksa profil akademik, kecocokan jurusan, dan kelengkapan dokumen awal Anda.</li>
+          <li><strong>Translate:</strong> Tahap proofreading Study Plan/Autobiography serta pengurusan terjemahan/legalisir berkas yang dibutuhkan.</li>
+          <li><strong>Submitted:</strong> Dokumen telah diajukan secara resmi ke portal universitas dan/atau program beasiswa target.</li>
+          <li><strong>LoA:</strong> Pengumuman hasil seleksi dan penerbitan <em>Letter of Acceptance</em> (untuk Paket 2 &amp; 3 dilanjutkan proses pelunasan Termin II &amp; visa).</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <span>&copy; <span id="year">2026</span> Universal London English School (ULES) — Taiwan Study Bridge</span>
+      <div class="foot-links">
+        <a href="https://ules.dedibae.my.id" target="_blank" rel="noopener noreferrer">Portal ULES</a>
+        <a href="https://toeflprep.dedibae.my.id" target="_blank" rel="noopener noreferrer">TOEFL Prep</a>
+        <a href="https://toefl.dedibae.my.id" target="_blank" rel="noopener noreferrer">TOEFL PBT Prediction Test</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const CONFIG = {
+      whatsappNumber: "6285255889883",
+      googleSheetApiUrl: "https://script.google.com/macros/s/AKfycbwZwINUe9l566p--_HmMA01t8iOOmYePgSHXMJrosqy_Rqd0towlpmCLLCPQo9sDzbi/exec"
+    };
+
+    function buildWaUrl(msg) {
+      const clean = String(CONFIG.whatsappNumber).replace(/[^\d]/g, "");
+      return `https://wa.me/${clean}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function mapStatus(rawStatus) {
+      const s = String(rawStatus || "Review").trim().toLowerCase();
+      if (s.includes("visa") || s.includes("landing") || s.includes("selesai")) {
+        return { stepIndex: 4, allDone: true, label: rawStatus, badgeClass: "status-badge--done", notice: "Selamat! Seluruh tahapan aplikasi hingga LoA telah selesai. Koordinasikan jadwal visa & keberangkatan bersama Tim ULES." };
+      }
+      if (s.includes("loa") || s.includes("diterima") || s.includes("accepted")) {
+        return { stepIndex: 3, allDone: true, label: "LoA", badgeClass: "status-badge--done", notice: "Selamat! Letter of Acceptance (LoA) Anda telah terbit. Tim ULES akan memandu tahap pelunasan (bila berlaku) dan pengurusan visa." };
+      }
+      if (s.includes("submitted") || s.includes("submit") || s.includes("dikirim") || s.includes("interview")) {
+        return { stepIndex: 2, allDone: false, label: rawStatus, badgeClass: "", notice: "" };
+      }
+      if (s.includes("translate") || s.includes("terjemah") || s.includes("draft")) {
+        return { stepIndex: 1, allDone: false, label: "Translate", badgeClass: "", notice: "" };
+      }
+      if (s.includes("revisi") || s.includes("kekurangan") || s.includes("pending")) {
+        return { stepIndex: 0, allDone: false, isAlert: true, label: rawStatus, badgeClass: "status-badge--warn", notice: "Ada berkas atau data yang memerlukan revisi/lengkapan dari Anda. Silakan cek catatan progres di bawah atau hubungi Admin." };
+      }
+      if (s.includes("deferral") || s.includes("ditolak") || s.includes("batal")) {
+        return { stepIndex: 3, allDone: false, isAlert: true, label: rawStatus, badgeClass: "status-badge--warn", notice: "Silakan hubungi Admin ULES melalui WhatsApp untuk pembahasan opsi re-apply / deferral ke intake berikutnya." };
+      }
+      return { stepIndex: 0, allDone: false, label: "Review", badgeClass: "", notice: "" };
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      const askCodeLink = document.getElementById("askCodeLink");
+      askCodeLink.href = buildWaUrl("Halo Admin ULES Taiwan Study Bridge, saya ingin menanyakan Kode Aplikasi saya untuk halaman Tracker Status.");
+      askCodeLink.target = "_blank";
+      askCodeLink.rel = "noopener noreferrer";
+
+      const form = document.getElementById("trackForm");
+      const kodeInput = document.getElementById("kodeInput");
+      const wa4Input = document.getElementById("wa4Input");
+      const checkBtn = document.getElementById("checkBtn");
+      const checkBtnText = document.getElementById("checkBtnText");
+      const errorBox = document.getElementById("errorBox");
+      const resultCard = document.getElementById("resultCard");
+      const copyLinkBtn = document.getElementById("copyLinkBtn");
+
+      let lastShareUrl = "";
+
+      function showError(msg) {
+        errorBox.textContent = msg;
+        errorBox.classList.add("show");
+      }
+      function hideError() {
+        errorBox.textContent = "";
+        errorBox.classList.remove("show");
+      }
+
+      kodeInput.addEventListener("input", () => {
+        kodeInput.value = kodeInput.value.toUpperCase();
+      });
+      wa4Input.addEventListener("input", () => {
+        wa4Input.value = wa4Input.value.replace(/\D/g, "").slice(0, 4);
+      });
+
+      function renderResult(data, wa4) {
+        const state = mapStatus(data.status);
+
+        document.getElementById("resKode").textContent = data.kode || "-";
+        document.getElementById("resNama").textContent = data.nama || "-";
+
+        const badge = document.getElementById("resBadge");
+        badge.textContent = state.label;
+        badge.className = "status-badge" + (state.badgeClass ? " " + state.badgeClass : "");
+
+        const notice = document.getElementById("specialNotice");
+        if (state.notice) {
+          notice.textContent = state.notice;
+          notice.classList.add("show");
+        } else {
+          notice.classList.remove("show");
+        }
+
+        document.querySelectorAll("#stepper .step").forEach((el, idx) => {
+          el.classList.remove("is-done", "is-current", "is-alert");
+          const circle = el.querySelector(".step-circle");
+          circle.textContent = String(idx + 1);
+
+          if (state.allDone || idx < state.stepIndex) {
+            el.classList.add("is-done");
+            circle.textContent = "✓";
+          } else if (idx === state.stepIndex) {
+            el.classList.add(state.isAlert ? "is-alert" : "is-current");
+            if (state.isAlert) circle.textContent = "!";
+          }
+        });
+
+        document.getElementById("resJenjang").textContent = data.jenjang || "-";
+        document.getElementById("resIntake").textContent = data.targetIntake || "-";
+        document.getElementById("resPaket").textContent = data.paket || "-";
+        document.getElementById("resKampus").textContent = data.kampusTarget ? data.kampusTarget : "Sedang dikurasi / menunggu pembaruan";
+        document.getElementById("resUpdated").textContent = data.updatedAt || "-";
+        document.getElementById("resCatatan").textContent = data.catatan ? data.catatan : "Belum ada catatan tambahan dari tim ULES.";
+
+        const waMsg = `Halo Admin ULES, saya ingin menanyakan progres aplikasi saya:\n• Kode: ${data.kode}\n• Status di Tracker: ${data.status}\nTerima kasih!`;
+        document.getElementById("waFollowUpBtn").href = buildWaUrl(waMsg);
+
+        const baseUrl = window.location.origin + window.location.pathname;
+        lastShareUrl = `${baseUrl}?id=${encodeURIComponent(data.kode)}&wa4=${encodeURIComponent(wa4)}`;
+
+        resultCard.classList.add("show");
+        resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      async function runLookup(kode, wa4) {
+        hideError();
+        resultCard.classList.remove("show");
+
+        if (!kode || wa4.length !== 4) {
+          showError("Mohon isi Kode Aplikasi dan tepat 4 digit terakhir nomor WhatsApp.");
+          return;
+        }
+
+        checkBtn.disabled = true;
+        checkBtnText.textContent = "Mencari...";
+        const spinner = document.createElement("span");
+        spinner.className = "spinner";
+        spinner.setAttribute("aria-hidden", "true");
+        checkBtn.prepend(spinner);
+
+        const url = `${CONFIG.googleSheetApiUrl}?action=track&id=${encodeURIComponent(kode)}&wa4=${encodeURIComponent(wa4)}`;
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 12000);
+
+        try {
+          const res = await fetch(url, { method: "GET", signal: controller.signal });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const json = await res.json();
+
+          if (!json.ok || !json.data) {
+            showError(json.error || "Data aplikasi tidak ditemukan.");
+            return;
+          }
+          renderResult(json.data, wa4);
+        } catch (err) {
+          showError("Gagal menghubungi server Tracker. Pastikan koneksi stabil dan Web App Apps Script sudah di-deploy ulang sebagai versi terbaru dengan akses 'Anyone'.");
+        } finally {
+          clearTimeout(timer);
+          spinner.remove();
+          checkBtn.disabled = false;
+          checkBtnText.textContent = "Cek Status";
+        }
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        runLookup(kodeInput.value.trim().toUpperCase(), wa4Input.value.replace(/\D/g, ""));
+      });
+
+      copyLinkBtn.addEventListener("click", async () => {
+        if (!lastShareUrl) return;
+        const orig = copyLinkBtn.textContent;
+        try {
+          await navigator.clipboard.writeText(lastShareUrl);
+          copyLinkBtn.textContent = "Tautan Berhasil Disalin ✓";
+        } catch (_) {
+          const t = document.createElement("textarea");
+          t.value = lastShareUrl;
+          document.body.appendChild(t);
+          t.select();
+          document.execCommand("copy");
+          t.remove();
+          copyLinkBtn.textContent = "Tautan Berhasil Disalin ✓";
+        }
+        setTimeout(() => { copyLinkBtn.textContent = orig; }, 2200);
+      });
+
+      // Auto-cek bila dibuka dari tautan WhatsApp ?id=TW26-001&wa4=7890
+      const qs = new URLSearchParams(window.location.search);
+      const qId = (qs.get("id") || "").trim().toUpperCase();
+      const qWa4 = (qs.get("wa4") || "").replace(/\D/g, "").slice(0, 4);
+      if (qId && qWa4.length === 4) {
+        kodeInput.value = qId;
+        wa4Input.value = qWa4;
+        runLookup(qId, qWa4);
+      }
+    });
+  </script>
+</body>
+</html>
