@@ -1,0 +1,2603 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ULES Taiwan Study Bridge — Kuliah & Beasiswa di Taiwan</title>
+  <meta name="description" content="Layanan pendampingan studi dan beasiswa ke Taiwan end-to-end di bawah naungan Universal London English School (ULES). Persiapan TOEFL, kurasi kampus, aplikasi beasiswa, hingga landing di Taiwan." />
+  <meta property="og:title" content="ULES Taiwan Study Bridge — Kuliah & Beasiswa di Taiwan" />
+  <meta property="og:description" content="Wujudkan kuliah & beasiswa di Taiwan bersama mentor langsung dari kampus Taiwan di bawah naungan ULES." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="logoules.png" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       1. DESIGN TOKENS & RESET
+    ============================================= */
+    :root {
+      --navy-950: #071426;
+      --navy-900: #0b1f3a;
+      --navy-800: #122e52;
+      --navy-700: #1b4170;
+      --teal-700: #0f6e68;
+      --teal-600: #0f827a;
+      --teal-50: #ecf9f7;
+      --gold-600: #c28518;
+      --gold-500: #dfa026;
+      --gold-400: #f1ba4b;
+      --gold-50: #fef8ea;
+      --wa-green: #16a34a;
+      --wa-green-dark: #15803d;
+
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+
+      --shadow-sm: 0 2px 10px rgba(11, 31, 58, 0.05);
+      --shadow-md: 0 12px 32px rgba(11, 31, 58, 0.08);
+      --shadow-lg: 0 24px 60px rgba(11, 31, 58, 0.14);
+
+      --container: 1180px;
+      --header-h: 74px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 16px);
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-body);
+      background-color: var(--bg-page);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text-main);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 22px;
+    }
+
+    .section {
+      padding-block: 84px;
+    }
+
+    .section--white {
+      background-color: var(--bg-surface);
+    }
+
+    .section--subtle {
+      background-color: var(--bg-subtle);
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-inline: auto;
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--teal-50);
+      color: var(--teal-700);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 1.03rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 24px;
+      border-radius: var(--radius-sm);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn--gold {
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+      color: var(--navy-950);
+      box-shadow: 0 10px 24px rgba(223, 160, 38, 0.32);
+    }
+
+    .btn--gold:hover {
+      background: linear-gradient(135deg, #f6c762, var(--gold-500));
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(223, 160, 38, 0.4);
+    }
+
+    .btn--navy {
+      background-color: var(--navy-900);
+      color: #ffffff;
+    }
+
+    .btn--navy:hover {
+      background-color: var(--navy-800);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn--outline-light {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.32);
+      backdrop-filter: blur(6px);
+    }
+
+    .btn--outline-light:hover {
+      background-color: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+
+    .btn--outline {
+      background-color: #ffffff;
+      color: var(--navy-900);
+      border-color: var(--border-strong);
+    }
+
+    .btn--outline:hover {
+      border-color: var(--navy-900);
+      background-color: var(--bg-page);
+    }
+
+    .btn--wa {
+      background-color: var(--wa-green);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25);
+    }
+
+    .btn--wa:hover {
+      background-color: var(--wa-green-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn--full {
+      width: 100%;
+    }
+
+    /* =============================================
+       2. NAVBAR
+    ============================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--header-h);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .navbar.scrolled {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .brand-logo-fallback {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+      border: 1.5px solid var(--gold-400);
+      color: #ffffff;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(11, 31, 58, 0.18);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-text strong {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      letter-spacing: -0.015em;
+    }
+
+    .brand-text span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--teal-700);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-body);
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--navy-900);
+    }
+
+    .nav-cta {
+      padding: 9px 18px;
+      font-size: 0.88rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--navy-900);
+    }
+
+    /* =============================================
+       3. HERO SECTION
+    ============================================= */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(15, 130, 122, 0.34), transparent 36%),
+        radial-gradient(circle at 12% 85%, rgba(223, 160, 38, 0.2), transparent 35%),
+        linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 56%, #0f304f 100%);
+      color: #ffffff;
+      padding-block: 76px 96px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 46px 46px;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(241, 186, 75, 0.42);
+      color: var(--gold-400);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold-400);
+      box-shadow: 0 0 0 4px rgba(241, 186, 75, 0.25);
+    }
+
+    .hero h1 {
+      color: #ffffff;
+      font-size: clamp(2.05rem, 4vw, 3.15rem);
+      font-weight: 800;
+      line-height: 1.14;
+      margin-bottom: 20px;
+      letter-spacing: -0.025em;
+    }
+
+    .hero h1 span {
+      color: var(--gold-400);
+    }
+
+    .hero-sub {
+      color: rgba(241, 245, 249, 0.88);
+      font-size: 1.07rem;
+      line-height: 1.7;
+      max-width: 600px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.86rem;
+      color: rgba(226, 232, 240, 0.85);
+    }
+
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-meta-item svg {
+      color: var(--gold-400);
+      flex-shrink: 0;
+    }
+
+    /* Hero Right Summary Card */
+    .hero-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 28px 60px rgba(4, 10, 20, 0.35);
+    }
+
+    .hero-card-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .hero-card-title h3 {
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .pill-mini {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 130, 122, 0.35);
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      color: #ccfbf1;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .pathway-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .pathway-item {
+      display: flex;
+      gap: 13px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: rgba(7, 20, 38, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .pathway-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(241, 186, 75, 0.16);
+      color: var(--gold-400);
+      flex-shrink: 0;
+    }
+
+    .pathway-item strong {
+      display: block;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.92rem;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+
+    .pathway-item p {
+      font-size: 0.81rem;
+      color: rgba(226, 232, 240, 0.8);
+      line-height: 1.45;
+    }
+
+    .hero-card-foot {
+      margin-top: 18px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: rgba(226, 232, 240, 0.86);
+    }
+
+    .hero-card-foot a {
+      color: var(--gold-400);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .hero-card-foot a:hover {
+      text-decoration: underline;
+    }
+
+    /* =============================================
+       4. TRUST & LEGITIMACY BAR
+    ============================================= */
+    .trust-section {
+      position: relative;
+      z-index: 2;
+      margin-top: -42px;
+      padding-bottom: 24px;
+    }
+
+    .trust-grid {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .trust-item {
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+    }
+
+    .trust-item + .trust-item {
+      border-left: 1px solid var(--border);
+      padding-left: 28px;
+    }
+
+    .trust-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--navy-900);
+      color: var(--gold-400);
+      flex-shrink: 0;
+    }
+
+    .trust-item h3 {
+      font-size: 0.99rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .trust-item p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .legal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+
+    .legal-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--navy-900);
+      border: 1px solid var(--border);
+    }
+
+    /* =============================================
+       5. KENAPA KULIAH DI TAIWAN (3 CARDS)
+    ============================================= */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 30px 26px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(15, 130, 122, 0.35);
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .feature-icon--gold {
+      background: var(--gold-50);
+      color: var(--gold-600);
+    }
+
+    .feature-icon--teal {
+      background: var(--teal-50);
+      color: var(--teal-700);
+    }
+
+    .feature-icon--navy {
+      background: #e8eef6;
+      color: var(--navy-900);
+    }
+
+    .feature-card h3 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    /* =============================================
+       6. ALUR PENDAMPINGAN (4 LANGKAH)
+    ============================================= */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      position: relative;
+    }
+
+    .step-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px 22px;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+      color: var(--gold-400);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .step-card h3 {
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+    }
+
+    /* =============================================
+       7. KATALOG BEASISWA & JADWAL INTAKE
+    ============================================= */
+    .intake-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+
+    .intake-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy-900);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .intake-card--spring {
+      border-top-color: var(--teal-600);
+    }
+
+    .intake-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .intake-header h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .intake-badge {
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #e8eef6;
+      color: var(--navy-900);
+    }
+
+    .intake-card--spring .intake-badge {
+      background: var(--teal-50);
+      color: var(--teal-700);
+    }
+
+    .intake-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .intake-box {
+      padding: 13px 15px;
+      border-radius: 11px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+    }
+
+    .intake-box span {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .intake-box strong {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.96rem;
+      color: var(--navy-900);
+    }
+
+    .scholarship-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .scholar-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .scholar-tag {
+      align-self: flex-start;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-50);
+      color: var(--gold-600);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .scholar-card h4 {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .scholar-card p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    /* =============================================
+       8. PAKET HARGA LAYANAN
+    ============================================= */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 26px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .price-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .price-card--featured {
+      border-color: var(--gold-500);
+      background: linear-gradient(180deg, #fffdf7 0%, #ffffff 30%);
+      box-shadow: 0 20px 44px rgba(11, 31, 58, 0.12);
+    }
+
+    .price-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 16px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+      color: var(--navy-950);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      box-shadow: 0 6px 16px rgba(223, 160, 38, 0.32);
+      white-space: nowrap;
+    }
+
+    .price-tier {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--teal-700);
+      margin-bottom: 6px;
+    }
+
+    .price-card h3 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .price-target {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      min-height: 44px;
+    }
+
+    .price-value {
+      margin-block: 20px;
+      padding-block: 16px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .price-amount {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      letter-spacing: -0.025em;
+    }
+
+    .price-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .price-features {
+      list-style: none;
+      display: grid;
+      gap: 11px;
+      margin-bottom: 26px;
+      flex-grow: 1;
+    }
+
+    .price-features li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 0.88rem;
+      color: var(--text-body);
+      line-height: 1.48;
+    }
+
+    .price-features li.is-disabled {
+      color: #94a3b8;
+      text-decoration: none;
+    }
+
+    .feat-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .feat-icon--yes {
+      background: var(--teal-50);
+      color: var(--teal-700);
+    }
+
+    .feat-icon--no {
+      background: var(--bg-subtle);
+      color: #94a3b8;
+    }
+
+    .price-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    /* Comparison Details Toggle */
+    .matrix-toggle {
+      margin-top: 32px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .matrix-toggle summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--navy-900);
+      background: var(--bg-surface);
+      transition: background-color 0.18s ease;
+    }
+
+    .matrix-toggle summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .matrix-toggle summary:hover {
+      background: var(--bg-page);
+    }
+
+    .matrix-chevron {
+      transition: transform 0.2s ease;
+    }
+
+    .matrix-toggle[open] .matrix-chevron {
+      transform: rotate(180deg);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-top: 1px solid var(--border);
+    }
+
+    table.compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 700px;
+      font-size: 0.88rem;
+    }
+
+    table.compare-table th,
+    table.compare-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.compare-table thead th {
+      background: var(--navy-900);
+      color: #ffffff;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+    }
+
+    table.compare-table tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    table.compare-table tbody td:first-child {
+      font-weight: 600;
+      color: var(--navy-900);
+      width: 28%;
+    }
+
+    /* Payment Notes & Promo Banner */
+    .pricing-notes {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+    }
+
+    .note-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+    }
+
+    .note-box h4 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--navy-900);
+    }
+
+    .note-box ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.87rem;
+      color: var(--text-body);
+    }
+
+    .note-box li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .note-box li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--gold-600);
+      font-weight: 800;
+    }
+
+    .promo-box {
+      background: linear-gradient(135deg, var(--navy-900), var(--teal-700));
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .promo-box .promo-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold-400);
+      margin-bottom: 6px;
+    }
+
+    .promo-box h4 {
+      color: #ffffff;
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .promo-box p {
+      font-size: 0.88rem;
+      color: rgba(241, 245, 249, 0.88);
+    }
+
+    /* =============================================
+       9. FORMULIR ASESMEN AWAL (LEAD MAGNET)
+    ============================================= */
+    .form-layout {
+      display: grid;
+      grid-template-columns: 0.86fr 1.14fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .form-intro h2 {
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .form-intro > p {
+      color: var(--text-muted);
+      margin-bottom: 26px;
+    }
+
+    .check-benefits {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .check-benefits li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 0.93rem;
+      color: var(--text-body);
+    }
+
+    .check-benefits svg {
+      color: var(--teal-700);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .direct-wa-card {
+      background: var(--teal-50);
+      border: 1px solid #bce8e2;
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .direct-wa-card h4 {
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+      color: var(--navy-900);
+    }
+
+    .direct-wa-card p {
+      font-size: 0.86rem;
+      color: var(--text-body);
+      margin-bottom: 14px;
+    }
+
+    .form-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 34px 30px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field--full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--navy-900);
+    }
+
+    .field label .req {
+      color: #dc2626;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background-color: #ffffff;
+      color: var(--text-main);
+      font-size: 0.94rem;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--teal-600);
+      box-shadow: 0 0 0 3.5px rgba(15, 130, 122, 0.14);
+    }
+
+    .field.is-highlight select {
+      border-color: var(--gold-500);
+      box-shadow: 0 0 0 4px rgba(223, 160, 38, 0.22);
+    }
+
+    .field-hint {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+
+    .form-error {
+      display: none;
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+
+    .form-error.show {
+      display: block;
+    }
+
+    .form-submit-row {
+      margin-top: 22px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .form-privacy {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Success / Result State */
+    .form-result {
+      display: none;
+      text-align: center;
+      padding: 16px 6px;
+    }
+
+    .form-result.show {
+      display: block;
+    }
+
+    .result-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--teal-50);
+      color: var(--teal-700);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .form-result h3 {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .form-result p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .result-summary {
+      text-align: left;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 15px 18px;
+      font-size: 0.86rem;
+      margin-bottom: 20px;
+      display: grid;
+      gap: 5px;
+    }
+
+    .result-note {
+      display: none;
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--gold-50);
+      border: 1px solid #f5d896;
+      color: #854d0e;
+      font-size: 0.82rem;
+      text-align: left;
+    }
+
+    .result-note.show {
+      display: block;
+    }
+
+    .result-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    /* =============================================
+       10. FOOTER
+    ============================================= */
+    .footer {
+      background: var(--navy-950);
+      color: rgba(226, 232, 240, 0.82);
+      padding-block: 60px 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.85fr 0.85fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-brand .brand-text strong {
+      color: #ffffff;
+    }
+
+    .footer-brand .brand-text span {
+      color: var(--gold-400);
+    }
+
+    .footer-brand p {
+      margin-top: 14px;
+      font-size: 0.89rem;
+      max-width: 380px;
+      line-height: 1.65;
+      color: rgba(203, 213, 225, 0.82);
+    }
+
+    .footer h4 {
+      color: #ffffff;
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .footer-links a {
+      color: rgba(203, 213, 225, 0.85);
+      transition: color 0.18s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-400);
+    }
+
+    .footer-contact {
+      list-style: none;
+      display: grid;
+      gap: 11px;
+      font-size: 0.88rem;
+    }
+
+    .footer-contact li {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+    }
+
+    .footer-contact svg {
+      color: var(--gold-400);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: rgba(148, 163, 184, 0.88);
+    }
+
+    /* Floating WhatsApp Button */
+    .wa-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 950;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--wa-green);
+      color: #ffffff;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(22, 163, 74, 0.36);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .wa-float:hover {
+      background: var(--wa-green-dark);
+      transform: translateY(-3px);
+    }
+
+    /* Spinner */
+    .spinner {
+      width: 17px;
+      height: 17px;
+      border: 2.5px solid rgba(7, 20, 38, 0.25);
+      border-top-color: var(--navy-950);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* =============================================
+       11. RESPONSIVE BREAKPOINTS
+    ============================================= */
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .trust-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .trust-item + .trust-item {
+        border-left: none;
+        border-top: 1px solid var(--border);
+        padding-left: 0;
+        padding-top: 22px;
+      }
+
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pricing-grid {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+        margin-inline: auto;
+      }
+
+      .pricing-notes,
+      .form-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .section {
+        padding-block: 62px;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: var(--header-h);
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 22px 20px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-md);
+        transform: translateY(-120%);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.24s ease, opacity 0.2s ease;
+      }
+
+      .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .nav-links li a {
+        display: block;
+        padding: 12px 4px;
+        border-bottom: 1px solid var(--bg-subtle);
+      }
+
+      .nav-links li:last-child a {
+        border-bottom: none;
+        margin-top: 10px;
+        text-align: center;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .hero {
+        padding-block: 52px 84px;
+      }
+
+      .cards-3,
+      .intake-grid,
+      .scholarship-strip,
+      .steps-grid,
+      .form-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-card {
+        padding: 24px 20px;
+      }
+
+      .wa-float span {
+        display: none;
+      }
+
+      .wa-float {
+        width: 54px;
+        height: 54px;
+        padding: 0;
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =============================================
+       NAVBAR
+  ============================================= -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand" aria-label="ULES Taiwan Study Bridge">
+        <!-- Upload logoules.png di folder yang sama dengan index.html -->
+        <img
+          src="logoules.png"
+          alt="Logo Universal London English School (ULES)"
+          class="brand-logo"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <!-- Fallback ikon SVG jika logoules.png belum tersedia -->
+        <div class="brand-logo-fallback" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>ULES Taiwan</strong>
+          <span>Study Bridge Program</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#program">Program</a></li>
+        <li><a href="#beasiswa">Beasiswa</a></li>
+        <li><a href="#paket">Paket Harga</a></li>
+        <li><a href="#cek-peluang" class="btn btn--gold nav-cta">Cek Peluang</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- =============================================
+         HERO SECTION
+    ============================================= -->
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="dot" aria-hidden="true"></span>
+            Universal London English School (ULES) • Academic &amp; Career Pathway Bridge
+          </div>
+
+          <h1>Wujudkan Kuliah &amp; Beasiswa di Taiwan Bersama <span>Mentor Langsung</span> dari Kampus Taiwan.</h1>
+
+          <p class="hero-sub">
+            Layanan pendampingan <em>end-to-end</em> di bawah naungan Universal London English School (ULES) — mulai dari persiapan bahasa Inggris/TOEFL, kurasi kampus &amp; beasiswa, hingga penjemputan &amp; adaptasi di Taiwan.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#cek-peluang" class="btn btn--gold">
+              Cek Peluang &amp; Konsultasi Awal (Gratis)
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#paket" class="btn btn--outline-light">Lihat Paket Layanan</a>
+          </div>
+
+          <div class="hero-meta">
+            <span class="hero-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              S1, S2, S3 &amp; Non-Degree
+            </span>
+            <span class="hero-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Fall &amp; Spring Intake
+            </span>
+            <span class="hero-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              DP 50% • Pelunasan saat LoA Terbit
+            </span>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Ringkasan Jalur Pendampingan">
+          <div class="hero-card-title">
+            <h3>End-to-End Taiwan Pathway</h3>
+            <span class="pill-mini">Indonesia ↔ Taiwan</span>
+          </div>
+
+          <div class="pathway-list">
+            <div class="pathway-item">
+              <div class="pathway-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              </div>
+              <div>
+                <strong>Persiapan Bahasa &amp; TOEFL di ULES</strong>
+                <p>Tes prediksi TOEFL, penguatan skor bahasa Inggris, serta dasar Mandarin sebelum keberangkatan.</p>
+              </div>
+            </div>
+
+            <div class="pathway-item">
+              <div class="pathway-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+              </div>
+              <div>
+                <strong>Kurasi Kampus, Berkas &amp; Beasiswa</strong>
+                <p>Pendampingan Study Plan, Autobiography, dan aplikasi MOE, TaiwanICDF, hingga beasiswa kampus.</p>
+              </div>
+            </div>
+
+            <div class="pathway-item">
+              <div class="pathway-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+              </div>
+              <div>
+                <strong>Pre-Departure &amp; Landing Taiwan</strong>
+                <p>Panduan visa, penjemputan bandara, ARC, rekening bank lokal, nomor HP, hingga orientasi kampus.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card-foot">
+            <span>Punya pertanyaan cepat?</span>
+            <a href="#" class="js-wa-link" data-wa-msg="Halo Admin ULES Taiwan Study Bridge, saya ingin berkonsultasi mengenai rencana kuliah & beasiswa di Taiwan.">
+              Chat WhatsApp
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =============================================
+         TRUST & LEGITIMACY BAR
+    ============================================= -->
+    <section class="trust-section" aria-label="Kredibilitas dan Legalitas ULES">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <h3>Lembaga Resmi &amp; Berbadan Hukum</h3>
+              <p>Dinaungi Universal London English School (ULES) dengan Service Agreement resmi dan pembayaran melalui rekening lembaga.</p>
+              <!-- Ganti placeholder di bawah dengan nomor resmi lembaga ULES Anda -->
+              <div class="legal-tags">
+                <span class="legal-tag">Kemenkumham: [No. SK]</span>
+                <span class="legal-tag">Akta: [No. Akta]</span>
+                <span class="legal-tag">NPSN: [No. NPSN]</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <div>
+              <h3>Insider Taiwan Team</h3>
+              <p>Didampingi langsung oleh akademisi doktoral dan mahasiswa Indonesia yang berdomisili serta memahami realita kampus di Taiwan.</p>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <h3>Track Record Nyata</h3>
+              <p>Berpengalaman dalam koordinasi program internasional serta magang mahasiswa ke Taiwan bersama jejaring kampus mitra seperti UM Palopo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         KENAPA KULIAH DI TAIWAN? & ALUR PENDAMPINGAN
+    ============================================= -->
+    <section class="section" id="program">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Kenapa Taiwan?</span>
+          <h2>Peluang Akademik Global yang Terjangkau &amp; Ramah Mahasiswa Indonesia</h2>
+          <p>Taiwan menjadi salah satu destinasi studi paling strategis di Asia dengan dukungan beasiswa luas dan ekosistem kampus internasional.</p>
+        </div>
+
+        <div class="cards-3">
+          <article class="feature-card">
+            <div class="feature-icon feature-icon--gold" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            </div>
+            <h3>Beasiswa Melimpah</h3>
+            <p>Tersedia peluang beasiswa Pemerintah (MOE / TaiwanICDF) hingga beasiswa penuh kampus untuk jenjang S1, S2, dan S3.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon feature-icon--teal" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </div>
+            <h3>Biaya Terjangkau &amp; Izin Part-Time</h3>
+            <p>Biaya hidup kompetitif dibandingkan destinasi Barat, didukung opsi kerja paruh waktu legal bagi mahasiswa pemegang izin kerja (<em>work permit</em>).</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon feature-icon--navy" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <h3>Kelas Internasional (English-Taught)</h3>
+            <p>Banyak program tersedia dengan pengantar Bahasa Inggris sehingga Anda tidak wajib mahir Bahasa Mandarin sejak awal pendaftaran.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Alur Pendampingan</span>
+          <h2>4 Langkah Mudah Menuju Kampus Impian di Taiwan</h2>
+          <p>Seluruh proses dirancang terstruktur dari pemetaan awal di Indonesia hingga Anda tiba dan beradaptasi di Taiwan.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-num">1</div>
+            <h3>Asesmen &amp; Persiapan Bahasa</h3>
+            <p>Pemetaan jurusan, target beasiswa, dan penguatan skor TOEFL melalui ekosistem kelas &amp; tes prediksi ULES.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-num">2</div>
+            <h3>Kurasi Berkas &amp; Aplikasi</h3>
+            <p>Penyusunan Study Plan, Autobiography, surat rekomendasi, serta pendaftaran ke 2–3 kampus target (atau lebih pada paket VIP).</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-num">3</div>
+            <h3>Pengumuman &amp; Visa</h3>
+            <p>Pendampingan simulasi wawancara kampus/beasiswa (jika ada), penerimaan Letter of Acceptance (LoA), dan pengurusan visa pelajar.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-num">4</div>
+            <h3>Keberangkatan &amp; Landing</h3>
+            <p>Penjemputan bandara, pengurusan ARC, pembukaan rekening bank lokal, nomor HP lokal, dan orientasi kehidupan Taiwan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         KATALOG BEASISWA & JADWAL INTAKE
+    ============================================= -->
+    <section class="section section--subtle" id="beasiswa">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Jadwal &amp; Beasiswa</span>
+          <h2>Katalog Beasiswa &amp; Jadwal Intake Universitas Taiwan</h2>
+          <p>Kenali periode pendaftaran lebih awal agar persiapan skor bahasa (TOEFL/TOCFL) dan dokumen Anda berjalan tanpa tergesa-gesa.</p>
+        </div>
+
+        <div class="intake-grid">
+          <article class="intake-card">
+            <div class="intake-header">
+              <h3>Fall Intake</h3>
+              <span class="intake-badge">Paling Banyak Beasiswa</span>
+            </div>
+            <p style="font-size:0.92rem; color:var(--text-muted);">Gelombang penerimaan utama dengan pilihan jurusan dan kuota beasiswa pemerintah maupun kampus yang paling lengkap.</p>
+            <div class="intake-meta">
+              <div class="intake-box">
+                <span>Periode Masuk</span>
+                <strong>September</strong>
+              </div>
+              <div class="intake-box">
+                <span>Estimasi Pendaftaran</span>
+                <strong>Januari – Maret/April</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="intake-card intake-card--spring">
+            <div class="intake-header">
+              <h3>Spring Intake</h3>
+              <span class="intake-badge">Gelombang Kedua</span>
+            </div>
+            <p style="font-size:0.92rem; color:var(--text-muted);">Pilihan ideal bagi mahasiswa yang ingin mengejar masuk kuliah awal tahun dengan persiapan berkas di pertengahan tahun sebelumnya.</p>
+            <div class="intake-meta">
+              <div class="intake-box">
+                <span>Periode Masuk</span>
+                <strong>Februari</strong>
+              </div>
+              <div class="intake-box">
+                <span>Estimasi Pendaftaran</span>
+                <strong>Agustus – Oktober</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="scholarship-strip">
+          <article class="scholar-card">
+            <span class="scholar-tag">Beasiswa Pemerintah</span>
+            <h4>MOE Taiwan Scholarship</h4>
+            <p>Program beasiswa dari Kementerian Pendidikan Taiwan untuk mendukung studi S1, S2, dan S3 di universitas terakreditasi di Taiwan.</p>
+          </article>
+
+          <article class="scholar-card">
+            <span class="scholar-tag">Beasiswa Penuh</span>
+            <h4>TaiwanICDF Scholarship</h4>
+            <p>Beasiswa kerja sama internasional bagi mahasiswa berprestasi untuk menempuh program studi berbahasa Inggris di universitas mitra Taiwan.</p>
+          </article>
+
+          <article class="scholar-card">
+            <span class="scholar-tag">Beasiswa Kampus</span>
+            <h4>University Scholarship</h4>
+            <p>Skema pembebasan biaya kuliah (<em>tuition waiver</em>) dan/atau tunjangan bulanan langsung dari universitas tujuan berdasarkan prestasi akademik.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         PAKET HARGA LAYANAN
+    ============================================= -->
+    <section class="section section--white" id="paket">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Paket Layanan</span>
+          <h2>Investasi Transparan Sesuai Tahap Persiapan Anda</h2>
+          <p>Pilih skema pendampingan yang paling sesuai dengan kebutuhan studi dan anggaran Anda — dari tahap eksplorasi hingga mendarat di Taiwan.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Paket 1 -->
+          <article class="price-card">
+            <span class="price-tier">Paket 1</span>
+            <h3>Prep &amp; Consult</h3>
+            <p class="price-target">Mahasiswa yang baru mulai persiapan dan masih memetakan jurusan atau beasiswa.</p>
+
+            <div class="price-value">
+              <div class="price-amount">Rp 750.000</div>
+              <div class="price-note">Biaya konsultasi tetap (upfront fee)</div>
+            </div>
+
+            <ul class="price-features">
+              <li><span class="feat-icon feat-icon--yes" aria-hidden="true">✓</span><span>Konsultasi kampus &amp; jurusan: <strong>2x Sesi Online</strong></span></li>
+              <li><span class="feat-icon feat-icon--yes" aria-hidden="true">✓</span><span>Tes prediksi TOEFL ULES: <strong>Termasuk (1x Tes)</strong></span></li>
+              <li><span class="feat-icon feat-icon--yes" aria-hidden="true">✓</span><span>CV, Study Plan &amp; Autobiography: <strong>Panduan &amp; Template Mandiri</strong></span></li>
+              <li class="is-disabled"><span class="feat-icon feat-icon--no" aria-hidden="true">—</span><span>Pengurusan aplikasi kampus &amp; beasiswa</span></li>
+              <li class="is-disabled"><span class="feat-icon feat-icon--no" aria-hidden="true">—</span><span>Simulasi wawancara kampus/beasiswa</span></li>
+              <li class="is-disabled"><span class="feat-icon feat-icon--no" aria-hidden="true">—</span><span>Panduan pengurusan visa &amp; dokumen</span></li>
+              <li class="is-disabled"><span class="feat-icon feat-icon--no" aria-hidden="true">—</span><span>Penjemputan bandara di Taiwan</span></li>
+              <li class="is-disabled"><span class="feat-icon feat-icon--no" aria-hidden="true">—</span><span>Bantuan ARC, bank &amp; nomor HP lokal</span></li>
+            </ul>
+
+            <div class="price-actions">
+              <button type="button" class="btn btn--navy btn--full js-select-pkg" data-pkg="Paket 1: Prep & Consult (Rp 750.000)">Daftar Paket Ini</button>
+              <a href="#" class="btn btn--outline btn--full js-wa-link" data-wa-msg="Halo Admin ULES Taiwan Study Bridge, saya tertarik dengan *Paket 1: Prep & Consult (Rp 750.000)*. Mohon info jadwal konsultasinya.">Tanya via WhatsApp</a>
+            </div>
+          </article>
+
+          <!-- Paket 2 (Featured) -->
+          <article class="price-card price-card--featured">
+            <div class="price-badge">Best Seller</div>
+            <span class="price-tier">Paket 2</span>
+            <h3>Full Application</h3>
+            <p class="price-target">Mahasiswa siap daftar kampus &amp; beasiswa (S1/S2/S3/Non-Degree).</p>
+
+            <div class="price-value">
+              <div class="price-amount">Rp 3.500.000</div>
+              <div class="price-note">DP 50% saat kontrak • 50% saat LoA terbit</div>
+            </div>
+
+            <ul class="price-features">
+              <li><span class="feat-icon feat-icon--yes" aria-hidden="true">✓</span><span>Konsultasi kampus &amp; jurusan: <strong>Unlimited (hingga LoA)</strong></span></li>
+              <li><span class="feat-icon feat-icon--yes" aria-hidden="true">✓</span><span>Tes prediksi TOEFL ULES: <strong>Termasuk (2x Tes + Review)</strong></span></li>
+              <li><span class="feat-icon feat-icon--yes" aria-hidden="true">✓</span><span>CV, Study Plan &amp; Autobiography: <strong>Proofreading &amp; Revisi (3x)</strong></span></li>
+              <li><span class="feat-icon feat-icon--yes" aria-hidden="true">✓</span><span>Aplikasi kampus &amp; beasiswa: <strong>Dibantu penuh (hingga 3 kampus)</strong></span></li>
+              <li><span class="feat-icon feat-icon--yes" aria-hidden="true">✓</span><span>Latihan wawancara: <strong>1x Simulasi Interview</strong></span></li>
+              <li><span class="feat-icon feat-icon--yes" aria-hidden="true">✓</span><span>Visa &amp; dokumen: <strong>Ya (Panduan Checklist)</strong></span></li>
+              <li class="is-disabled"><span class="feat-icon feat-icon--no" aria-hidden="true">—</span><span>Penjemputan bandara di Taiwan</span></li>
+              <li class="is-disabled"><span class="feat-icon feat-icon--no" aria-hidden="true">—</span><span>Bantuan ARC, bank &amp; nomor HP lokal</span></li>
+            </ul>
+
+            <div class="price-actions">
+              <button type="button" class="btn btn--gold btn--full js-select-pkg" data-pkg="Paket 2: Full Application (Rp 3.500.000)">Pilih Paket Best Seller</button>
+              <a href="#" class="btn btn--outline btn--full js-wa-link" data-wa-msg="Halo Admin ULES Taiwan Study Bridge, saya tertarik dengan *Paket 2: Full Application (Rp 3.500.000)*. Mohon info langkah pendaftaran & skema DP 50%.">Tanya via WhatsApp</a>
+            </div>
+          </article>
+
+          <!-- Paket 3 -->
+          <article class="price-card">
+            <span class="price-tier">Paket 3</span>
+            <h3>VIP Landing All-In</h3>
+            <p class="price-target">Mahasiswa yang ingin terima beres dari aplikasi hingga mendarat &amp; adaptasi di Taiwan.</p>
+
+            <div class="price-value">
+              <div class="price-amount">Rp 6.500.000</div>
+              <div class="price-note">DP 50% saat kontrak • 50% saat LoA terbit</div>
+            </div>
+
+            <ul class="price-features">
+              <li><span class="feat-icon feat-icon--yes" aria-hidden="true">✓</span><span>Konsultasi kampus &amp; jurusan: <strong>Unlimited (hingga landing)</strong></span></li>
+              <li><span class="feat-icon feat-icon--yes" aria-hidden="true">✓</span><span>TOEFL ULES: <strong>Termasuk + Akses Kelas Prep</strong></span></li>
+              <li><span class="feat-icon feat-icon--yes" aria-hidden="true">✓</span><span>CV, Study Plan &amp; Autobiography: <strong>Proofreading &amp; Revisi Intensif</strong></span></li>
+              <!-- Sesuaikan kuota maksimal kampus Paket 3 sesuai kebijakan Anda -->
+              <li><span class="feat-icon feat-icon--yes" aria-hidden="true">✓</span><span>Aplikasi kampus &amp; beasiswa: <strong>Dibantu penuh (multi-kampus*)</strong></span></li>
+              <li><span class="feat-icon feat-icon--yes" aria-hidden="true">✓</span><span>Latihan wawancara: <strong>2x Simulasi Interview</strong></span></li>
+              <li><span class="feat-icon feat-icon--yes" aria-hidden="true">✓</span><span>Visa &amp; dokumen: <strong>Ya (Pendampingan Penuh)</strong></span></li>
+              <li><span class="feat-icon feat-icon--yes" aria-hidden="true">✓</span><span>Penjemputan bandara: <strong>Termasuk (Taoyuan / Songshan)</strong></span></li>
+              <li><span class="feat-icon feat-icon--yes" aria-hidden="true">✓</span><span>Bantuan ARC, bank &amp; nomor HP lokal: <strong>Termasuk (Tim Taiwan)</strong></span></li>
+            </ul>
+
+            <div class="price-actions">
+              <button type="button" class="btn btn--navy btn--full js-select-pkg" data-pkg="Paket 3: VIP Landing All-In (Rp 6.500.000)">Daftar Paket VIP</button>
+              <a href="#" class="btn btn--outline btn--full js-wa-link" data-wa-msg="Halo Admin ULES Taiwan Study Bridge, saya tertarik dengan *Paket 3: VIP Landing All-In (Rp 6.500.000)*. Mohon info detail kuota kampus & layanan landing Taiwan.">Tanya via WhatsApp</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Expandable Comparison Matrix Table -->
+        <details class="matrix-toggle">
+          <summary>
+            <span>Lihat Tabel Perbandingan Fitur Lengkap</span>
+            <svg class="matrix-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Fitur &amp; Layanan</th>
+                  <th>Paket 1: Prep &amp; Consult</th>
+                  <th>Paket 2: Full Application (Best Seller)</th>
+                  <th>Paket 3: VIP Landing All-In</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Target Utama</td>
+                  <td>Mahasiswa yang baru mulai persiapan</td>
+                  <td>Mahasiswa siap daftar kampus &amp; beasiswa</td>
+                  <td>Mahasiswa yang ingin terima beres sampai Taiwan</td>
+                </tr>
+                <tr>
+                  <td>Estimasi Harga</td>
+                  <td><strong>Rp 750.000</strong></td>
+                  <td><strong>Rp 3.500.000</strong></td>
+                  <td><strong>Rp 6.500.000</strong></td>
+                </tr>
+                <tr>
+                  <td>Sesi Konsultasi Kampus &amp; Jurusan</td>
+                  <td>2x Sesi Online</td>
+                  <td>Unlimited (hingga LoA)</td>
+                  <td>Unlimited (hingga landing)</td>
+                </tr>
+                <tr>
+                  <td>Tes Prediksi TOEFL ULES</td>
+                  <td>Termasuk (1x Tes)</td>
+                  <td>Termasuk (2x Tes + Review)</td>
+                  <td>Termasuk + Akses Kelas Prep</td>
+                </tr>
+                <tr>
+                  <td>Review CV, Study Plan &amp; Autobiography</td>
+                  <td>Panduan &amp; Template Mandiri</td>
+                  <td>Proofreading &amp; Revisi (3x)</td>
+                  <td>Proofreading &amp; Revisi Intensif</td>
+                </tr>
+                <tr>
+                  <td>Pengurusan Aplikasi Kampus &amp; Beasiswa</td>
+                  <td>—</td>
+                  <td>Dibantu penuh (hingga 3 kampus)</td>
+                  <td>Dibantu penuh (multi-kampus*)</td>
+                </tr>
+                <tr>
+                  <td>Latihan Wawancara Kampus/Beasiswa</td>
+                  <td>—</td>
+                  <td>1x Simulasi Interview</td>
+                  <td>2x Simulasi Interview</td>
+                </tr>
+                <tr>
+                  <td>Panduan Pengurusan Visa &amp; Dokumen</td>
+                  <td>—</td>
+                  <td>Ya (Panduan Checklist)</td>
+                  <td>Ya (Pendampingan Penuh)</td>
+                </tr>
+                <tr>
+                  <td>Penjemputan Bandara di Taiwan</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>Termasuk (Taoyuan/Songshan)</td>
+                </tr>
+                <tr>
+                  <td>Bantuan ARC, Bank &amp; Nomor HP Lokal</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>Termasuk (Pendampingan Tim Taiwan)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <!-- Skema Pembayaran & Promo -->
+        <div class="pricing-notes">
+          <div class="note-box">
+            <h4>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Catatan Skema Pembayaran &amp; Syarat
+            </h4>
+            <ul>
+              <li><strong>Sistem Termin (Paket 2 &amp; 3):</strong> Pembayaran dapat dibagi menjadi <strong>DP 50%</strong> saat penandatanganan <em>Service Agreement</em> dan <strong>Pelunasan 50%</strong> setelah <em>Letter of Acceptance</em> (LoA) terbit.</li>
+              <li><strong>Biaya Eksternal (Exclude):</strong> Harga layanan di atas belum termasuk tiket pesawat, biaya pendaftaran universitas (<em>application fee</em>), biaya legalisir/penerjemah tersumpah (<em>sworn translator</em>), dan biaya pembuatan visa di TETO.</li>
+              <li><strong>*Kuota Kampus Paket 3:</strong> Konfirmasi jumlah maksimal kampus target pada saat penandatanganan <em>Service Agreement</em>.</li>
+            </ul>
+          </div>
+
+          <div class="promo-box">
+            <span class="promo-label">Potongan Khusus Alumni &amp; Mitra</span>
+            <h4>Diskon Rp 250.000 – Rp 500.000</h4>
+            <p>Tersedia bagi alumni peserta kelas ULES atau mahasiswa dari kampus mitra seperti Universitas Muhammadiyah Palopo (UM Palopo). Cantumkan status Anda di formulir asesmen di bawah.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         FORMULIR ASESMEN AWAL (LEAD MAGNET)
+    ============================================= -->
+    <section class="section" id="cek-peluang">
+      <div class="container form-layout">
+        <div class="form-intro">
+          <span class="eyebrow">Asesmen Awal Gratis</span>
+          <h2>Cek Peluang Kampus &amp; Beasiswa Taiwan Anda Sekarang</h2>
+          <p>Isi profil akademik singkat di samping agar tim ULES dapat memetakan peluang jurusan, beasiswa, dan kebutuhan persiapan TOEFL Anda sebelum sesi konsultasi.</p>
+
+          <ul class="check-benefits">
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span>Data langsung tersimpan rapi ke sistem asesmen ULES (Google Sheets) &amp; siap ditindaklanjuti admin.</span>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span>Belum punya skor TOEFL/IELTS? Anda bisa langsung dijadwalkan tes prediksi &amp; kelas persiapan di ULES.</span>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span>Dapatkan rekomendasi target <em>Fall</em> atau <em>Spring Intake</em> beserta estimasi linimasa dokumen.</span>
+            </li>
+          </ul>
+
+          <div class="direct-wa-card">
+            <h4>Lebih nyaman diskusi langsung?</h4>
+            <p>Hubungi admin ULES Taiwan Study Bridge via WhatsApp untuk tanya jawab cepat seputar jadwal tes TOEFL, diskon alumni, atau program beasiswa.</p>
+            <a href="#" class="btn btn--wa btn--full js-wa-link" data-wa-msg="Halo Admin ULES Taiwan Study Bridge, saya ingin konsultasi awal gratis mengenai peluang kuliah & beasiswa di Taiwan.">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+              Konsultasi Langsung via WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <form id="assessmentForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="namaLengkap">Nama Lengkap <span class="req">*</span></label>
+                <input type="text" id="namaLengkap" name="namaLengkap" placeholder="Contoh: Andi Pratama" required />
+              </div>
+
+              <div class="field">
+                <label for="nomorWa">Nomor WhatsApp <span class="req">*</span></label>
+                <input type="tel" id="nomorWa" name="nomorWa" placeholder="Contoh: 081234567890" required />
+              </div>
+
+              <div class="field">
+                <label for="jenjang">Jenjang Tujuan <span class="req">*</span></label>
+                <select id="jenjang" name="jenjang" required>
+                  <option value="" disabled selected>Pilih jenjang tujuan</option>
+                  <option value="S1">S1 (Bachelor / Undergraduate)</option>
+                  <option value="S2">S2 (Master / Graduate)</option>
+                  <option value="S3">S3 (Doktoral / PhD)</option>
+                  <option value="Non-Degree">Non-Degree / Magang / Kursus</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="targetIntake">Target Keberangkatan <span class="req">*</span></label>
+                <select id="targetIntake" name="targetIntake" required>
+                  <option value="" disabled selected>Pilih jadwal intake</option>
+                  <option value="Fall Intake (September)">Fall Intake (September)</option>
+                  <option value="Spring Intake (Februari)">Spring Intake (Februari)</option>
+                  <option value="Masih Fleksibel / Konsultasi Dulu">Masih Fleksibel / Konsultasi Dulu</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="jurusan">Latar Belakang / Jurusan Terakhir <span class="req">*</span></label>
+                <input type="text" id="jurusan" name="jurusan" placeholder="Contoh: S1 Manajemen / SMA IPA" required />
+              </div>
+
+              <div class="field">
+                <label for="ipk">IPK / Nilai Rata-Rata <span class="req">*</span></label>
+                <input type="text" id="ipk" name="ipk" placeholder="Contoh: 3.52 (atau nilai rapor)" required />
+              </div>
+
+              <div class="field field--full">
+                <label for="skorBahasa">Skor TOEFL / IELTS Saat Ini <span class="req">*</span></label>
+                <select id="skorBahasa" name="skorBahasa" required>
+                  <option value="" disabled selected>Pilih status skor bahasa Anda</option>
+                  <option value="Belum punya / Ingin ikut kelas & tes di ULES">Belum punya / Ingin ikut kelas &amp; tes di ULES</option>
+                  <option value="TOEFL PBT/ITP < 450">TOEFL PBT/ITP &lt; 450</option>
+                  <option value="TOEFL PBT/ITP 450 - 500">TOEFL PBT/ITP 450 – 500</option>
+                  <option value="TOEFL PBT/ITP > 500">TOEFL PBT/ITP &gt; 500</option>
+                  <option value="IELTS 5.0 - 5.5">IELTS 5.0 – 5.5</option>
+                  <option value="IELTS 6.0 atau lebih">IELTS 6.0 atau lebih</option>
+                  <option value="TOEFL iBT / TOCFL / Lainnya">TOEFL iBT / TOCFL / Lainnya</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="statusMitra">Status Alumni / Kampus Mitra</label>
+                <select id="statusMitra" name="statusMitra">
+                  <option value="Umum">Umum</option>
+                  <option value="Alumni Kelas ULES">Alumni Kelas ULES</option>
+                  <option value="Mahasiswa/Alumni UM Palopo">Mahasiswa / Alumni UM Palopo</option>
+                  <option value="Kampus Mitra Lainnya">Kampus Mitra Lainnya</option>
+                </select>
+                <span class="field-hint">Opsional — untuk cek potongan khusus alumni/mitra.</span>
+              </div>
+
+              <div class="field" id="paketFieldWrap">
+                <label for="minatPaket">Paket yang Diminati</label>
+                <select id="minatPaket" name="minatPaket">
+                  <option value="Belum yakin / Konsultasi dulu">Belum yakin / Konsultasi dulu</option>
+                  <option value="Paket 1: Prep & Consult (Rp 750.000)">Paket 1: Prep &amp; Consult (Rp 750.000)</option>
+                  <option value="Paket 2: Full Application (Rp 3.500.000)">Paket 2: Full Application (Rp 3.500.000)</option>
+                  <option value="Paket 3: VIP Landing All-In (Rp 6.500.000)">Paket 3: VIP Landing All-In (Rp 6.500.000)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-error" id="formError" role="alert"></div>
+
+            <div class="form-submit-row">
+              <button type="submit" class="btn btn--gold btn--full" id="submitBtn">
+                <span id="submitBtnText">Kirim Formulir Asesmen Awal</span>
+              </button>
+              <p class="form-privacy">Data Anda hanya digunakan oleh tim ULES untuk pemetaan studi &amp; konsultasi awal.</p>
+            </div>
+          </form>
+
+          <!-- Confirmation State -->
+          <div class="form-result" id="formResult" aria-live="polite">
+            <div class="result-icon" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h3>Asesmen Berhasil Disiapkan!</h3>
+            <p id="resultSubtitle">Data Anda telah kami catat. Lanjutkan ke WhatsApp agar tim kami segera membalas dengan rekomendasi kampus &amp; beasiswa.</p>
+
+            <div class="result-note" id="resultNote"></div>
+            <div class="result-summary" id="resultSummary"></div>
+
+            <div class="result-actions">
+              <a href="#" class="btn btn--wa btn--full" id="resultWaBtn" target="_blank" rel="noopener noreferrer">
+                Kirim Ringkasan ke WhatsApp Admin
+              </a>
+              <button type="button" class="btn btn--outline btn--full" id="resetFormBtn">Isi Ulang Formulir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =============================================
+       FOOTER
+  ============================================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <img
+              src="logoules.png"
+              alt="Logo Universal London English School (ULES)"
+              class="brand-logo"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="brand-logo-fallback" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <strong>Universal London English School</strong>
+              <span>ULES Taiwan Study Bridge</span>
+            </div>
+          </div>
+          <p>Program pendampingan akademik dan beasiswa studi ke Taiwan di bawah naungan resmi Universal London English School (ULES), menghubungkan persiapan bahasa di Indonesia dengan pendampingan langsung di Taiwan.</p>
+        </div>
+
+        <div>
+          <h4>Ekosistem ULES</h4>
+          <ul class="footer-links">
+            <li><a href="https://ules.dedibae.my.id" target="_blank" rel="noopener noreferrer">Portal Utama ULES (ules.dedibae.my.id)</a></li>
+            <li><a href="https://toeflprep.dedibae.my.id" target="_blank" rel="noopener noreferrer">Portal TOEFL Prep (toeflprep.dedibae.my.id)</a></li>
+            <li><a href="#beasiswa">Katalog Beasiswa &amp; Intake</a></li>
+            <li><a href="#paket">Paket Layanan &amp; Harga</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Kontak Operasional</h4>
+          <ul class="footer-contact">
+            <li>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <!-- Ganti alamat jalan operasional sesuai lokasi ULES Anda -->
+              <span id="footerAddress">[Alamat Lengkap ULES], Kota Palopo, Sulawesi Selatan</span>
+            </li>
+            <li>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <a id="footerEmail" href="mailto:admin@ules.dedibae.my.id">admin@ules.dedibae.my.id</a>
+            </li>
+            <li>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <a href="#" class="js-wa-link" data-wa-msg="Halo Admin ULES Taiwan Study Bridge, saya ingin bertanya seputar layanan studi ke Taiwan.">WhatsApp Admin ULES</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear"></span> Universal London English School (ULES) — Taiwan Study Bridge.</span>
+        <span>taiwan.dedibae.my.id</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="#" class="wa-float js-wa-link" data-wa-msg="Halo Admin ULES Taiwan Study Bridge, saya ingin berkonsultasi mengenai kuliah & beasiswa di Taiwan." aria-label="Chat WhatsApp Admin ULES">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+    <span>Konsultasi WA</span>
+  </a>
+
+  <!-- =============================================
+       CONFIGURATION & INTERACTIVITY SCRIPT
+  ============================================= -->
+  <script>
+    /**
+     * PENGATURAN UTAMA — Cukup ubah 4 baris di bawah ini:
+     */
+    const CONFIG = {
+      // 1. Nomor WhatsApp admin tanpa tanda + atau spasi (awalan 62)
+      whatsappNumber: "6281234567890",
+
+      // 2. Tempel URL Web App Google Apps Script di sini (contoh: "https://script.google.com/macros/s/XXXX/exec")
+      // Biarkan kosong ("") selama masa uji coba sebelum Apps Script di-deploy.
+      googleSheetWebhookUrl: "",
+
+      // 3. Email resmi lembaga
+      officialEmail: "admin@ules.dedibae.my.id",
+
+      // 4. Alamat lengkap operasional di Palopo
+      officeAddress: "[Alamat Lengkap ULES], Kota Palopo, Sulawesi Selatan"
+    };
+
+    // Helper: bangun tautan WhatsApp aman
+    function buildWaUrl(message) {
+      const cleanPhone = String(CONFIG.whatsappNumber).replace(/[^\d]/g, "");
+      return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+    }
+
+    // Inisialisasi elemen dinamis
+    document.addEventListener("DOMContentLoaded", () => {
+      // Tahun footer
+      const yearEl = document.getElementById("currentYear");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Update email & alamat footer
+      const footerEmail = document.getElementById("footerEmail");
+      if (footerEmail) {
+        footerEmail.textContent = CONFIG.officialEmail;
+        footerEmail.href = `mailto:${CONFIG.officialEmail}`;
+      }
+      const footerAddress = document.getElementById("footerAddress");
+      if (footerAddress) footerAddress.textContent = CONFIG.officeAddress;
+
+      // Update seluruh tombol WhatsApp
+      document.querySelectorAll(".js-wa-link").forEach((link) => {
+        const msg = link.getAttribute("data-wa-msg") || "Halo Admin ULES Taiwan Study Bridge, saya ingin berkonsultasi.";
+        link.href = buildWaUrl(msg);
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      });
+
+      // Navbar shadow saat scroll
+      const navbar = document.getElementById("navbar");
+      const onScroll = () => {
+        navbar.classList.toggle("scrolled", window.scrollY > 12);
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // Mobile menu toggle
+      const menuToggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+      menuToggle.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+      navLinks.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => {
+          navLinks.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // Tombol pilih paket -> scroll ke formulir & auto-pilih dropdown
+      const paketSelect = document.getElementById("minatPaket");
+      const paketWrap = document.getElementById("paketFieldWrap");
+      document.querySelectorAll(".js-select-pkg").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pkgName = btn.getAttribute("data-pkg");
+          if (paketSelect && pkgName) {
+            paketSelect.value = pkgName;
+            paketWrap.classList.add("is-highlight");
+            setTimeout(() => paketWrap.classList.remove("is-highlight"), 2200);
+          }
+          document.getElementById("cek-peluang").scrollIntoView({ behavior: "smooth" });
+          setTimeout(() => document.getElementById("namaLengkap").focus({ preventScroll: true }), 450);
+        });
+      });
+
+      // Penanganan submit formulir asesmen -> Google Sheets + WhatsApp
+      const form = document.getElementById("assessmentForm");
+      const formError = document.getElementById("formError");
+      const submitBtn = document.getElementById("submitBtn");
+      const submitBtnText = document.getElementById("submitBtnText");
+      const formResult = document.getElementById("formResult");
+      const resultSubtitle = document.getElementById("resultSubtitle");
+      const resultNote = document.getElementById("resultNote");
+      const resultSummary = document.getElementById("resultSummary");
+      const resultWaBtn = document.getElementById("resultWaBtn");
+      const resetFormBtn = document.getElementById("resetFormBtn");
+
+      function showError(msg) {
+        formError.textContent = msg;
+        formError.classList.add("show");
+      }
+
+      function clearError() {
+        formError.textContent = "";
+        formError.classList.remove("show");
+      }
+
+      function renderSummary(data) {
+        resultSummary.innerHTML = "";
+        const rows = [
+          ["Nama", data.namaLengkap],
+          ["WhatsApp", data.nomorWa],
+          ["Jenjang", data.jenjang],
+          ["Jurusan / Latar Belakang", data.jurusan],
+          ["IPK / Nilai", data.ipk],
+          ["Skor Bahasa", data.skorBahasa],
+          ["Target Intake", data.targetIntake],
+          ["Status Mitra / Alumni", data.statusMitra],
+          ["Minat Paket", data.minatPaket]
+        ];
+        rows.forEach(([label, val]) => {
+          const line = document.createElement("div");
+          const strong = document.createElement("strong");
+          strong.textContent = `${label}: `;
+          const span = document.createElement("span");
+          span.textContent = val;
+          line.appendChild(strong);
+          line.appendChild(span);
+          resultSummary.appendChild(line);
+        });
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearError();
+
+        const data = {
+          timestamp: new Date().toISOString(),
+          namaLengkap: document.getElementById("namaLengkap").value.trim(),
+          nomorWa: document.getElementById("nomorWa").value.trim(),
+          jenjang: document.getElementById("jenjang").value,
+          targetIntake: document.getElementById("targetIntake").value,
+          jurusan: document.getElementById("jurusan").value.trim(),
+          ipk: document.getElementById("ipk").value.trim(),
+          skorBahasa: document.getElementById("skorBahasa").value,
+          statusMitra: document.getElementById("statusMitra").value,
+          minatPaket: document.getElementById("minatPaket").value,
+          sumber: window.location.hostname || "taiwan.dedibae.my.id"
+        };
+
+        // Validasi dasar
+        if (!data.namaLengkap || !data.nomorWa || !data.jenjang || !data.targetIntake || !data.jurusan || !data.ipk || !data.skorBahasa) {
+          showError("Mohon lengkapi seluruh kolom bertanda bintang (*) terlebih dahulu.");
+          return;
+        }
+        const digitsOnly = data.nomorWa.replace(/[^\d]/g, "");
+        if (digitsOnly.length < 9) {
+          showError("Nomor WhatsApp belum valid. Pastikan Anda menuliskan nomor aktif.");
+          return;
+        }
+
+        // Susun pesan WhatsApp
+        const waMessage = [
+          "Halo Admin ULES Taiwan Study Bridge, saya baru saja mengisi Formulir Asesmen Awal:",
+          "",
+          `• Nama: ${data.namaLengkap}`,
+          `• No. WA: ${data.nomorWa}`,
+          `• Jenjang Tujuan: ${data.jenjang}`,
+          `• Jurusan / Latar Belakang: ${data.jurusan}`,
+          `• IPK / Nilai: ${data.ipk}`,
+          `• Skor TOEFL / IELTS: ${data.skorBahasa}`,
+          `• Target Intake: ${data.targetIntake}`,
+          `• Status Alumni/Mitra: ${data.statusMitra}`,
+          `• Minat Paket: ${data.minatPaket}`,
+          "",
+          "Mohon bantuannya untuk pemetaan peluang kampus & beasiswa. Terima kasih!"
+        ].join("\n");
+
+        resultWaBtn.href = buildWaUrl(waMessage);
+
+        // State loading
+        submitBtn.disabled = true;
+        submitBtnText.textContent = "Mengirim data...";
+        const spinner = document.createElement("span");
+        spinner.className = "spinner";
+        spinner.setAttribute("aria-hidden", "true");
+        submitBtn.prepend(spinner);
+
+        let sheetStatus = "not-configured";
+        const webhookUrl = CONFIG.googleSheetWebhookUrl.trim();
+
+        if (webhookUrl && webhookUrl.startsWith("https://script.google.com/")) {
+          try {
+            // Menggunakan text/plain + no-cors agar bebas kendala preflight CORS di GitHub Pages
+            await fetch(webhookUrl, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify(data)
+            });
+            sheetStatus = "sent";
+          } catch (err) {
+            sheetStatus = "failed";
+          }
+        }
+
+        // Reset tombol
+        spinner.remove();
+        submitBtn.disabled = false;
+        submitBtnText.textContent = "Kirim Formulir Asesmen Awal";
+
+        // Tampilkan hasil
+        renderSummary(data);
+        resultNote.classList.remove("show");
+        if (sheetStatus === "sent") {
+          resultSubtitle.textContent = "Data Anda telah dikirim ke database asesmen ULES (Google Sheets). Klik tombol di bawah untuk langsung melanjutkan konsultasi via WhatsApp.";
+        } else if (sheetStatus === "failed") {
+          resultSubtitle.textContent = "Terjadi kendala koneksi saat menyimpan ke spreadsheet, namun ringkasan Anda sudah siap dikirim langsung ke WhatsApp Admin.";
+          resultNote.textContent = "Catatan: Silakan tekan tombol WhatsApp di bawah agar data Anda tetap langsung diterima tim ULES.";
+          resultNote.classList.add("show");
+        } else {
+          resultSubtitle.textContent = "Ringkasan asesmen Anda sudah siap. Klik tombol WhatsApp di bawah untuk mengirimkannya langsung ke Admin ULES.";
+          resultNote.textContent = "Info setup admin: URL Google Apps Script belum diisi pada variabel CONFIG.googleSheetWebhookUrl sehingga data belum otomatis tercatat ke Google Sheets.";
+          resultNote.classList.add("show");
+        }
+
+        form.style.display = "none";
+        formResult.classList.add("show");
+        formResult.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      resetFormBtn.addEventListener("click", () => {
+        form.reset();
+        clearError();
+        formResult.classList.remove("show");
+        form.style.display = "block";
+      });
+    });
+  </script>
+</body>
+</html>
