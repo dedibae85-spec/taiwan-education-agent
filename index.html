@@ -127,12 +127,12 @@
       --teal-700: #0f6e68;
       --teal-600: #0f827a;
       --teal-50: #ecf9f7;
-      --gold-600: #c28518;
+      --gold-600: #8a5a08; /* Rasio 5,59:1 di #fef8ea & 5,92:1 di putih */
       --gold-500: #dfa026;
       --gold-400: #f1ba4b;
       --gold-50: #fef8ea;
-      --wa-green: #16a34a;
-      --wa-green-dark: #15803d;
+      --wa-green: #15803d; /* Rasio 5,02:1 dengan teks putih */
+      --wa-green-dark: #166534; /* Rasio 7,13:1 saat hover */
 
       --bg-page: #f8fafc;
       --bg-surface: #ffffff;
@@ -142,7 +142,7 @@
 
       --text-main: #0f172a;
       --text-body: #334155;
-      --text-muted: #64748b;
+      --text-muted: #475569; /* Rasio >= 6,92:1 di latar putih, page & subtle */
 
       --radius-sm: 10px;
       --radius-md: 16px;
@@ -366,7 +366,7 @@
     .btn--wa {
       background-color: var(--wa-green);
       color: #ffffff;
-      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25);
+      box-shadow: 0 8px 20px rgba(21, 128, 61, 0.26);
     }
 
     .btn--wa:hover {
@@ -1276,7 +1276,7 @@
     }
 
     .price-features li.is-disabled {
-      color: #94a3b8;
+      color: #64748b; /* Rasio 4,76:1 di latar putih */
     }
 
     .feat-icon {
@@ -1293,7 +1293,7 @@
     }
 
     .feat-icon--yes { background: var(--teal-50); color: var(--teal-700); }
-    .feat-icon--no { background: var(--bg-subtle); color: #94a3b8; }
+    .feat-icon--no { background: var(--bg-subtle); color: #526071; } /* Rasio 5,86:1 di #f1f5f9 */
 
     .price-actions {
       display: grid;
@@ -1676,6 +1676,16 @@
       margin-bottom: 14px;
     }
 
+    .direct-contact-line {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #bce8e2;
+      font-size: 0.82rem;
+      color: var(--text-body);
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
     .form-card {
       background: var(--bg-surface);
       border: 1px solid var(--border);
@@ -1693,6 +1703,117 @@
       overflow: hidden;
       opacity: 0;
       pointer-events: none;
+    }
+
+    /* Formulir 2 langkah (Quick Win CRO) */
+    .form-progress {
+      margin-bottom: 20px;
+    }
+
+    .form-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--teal-700);
+      margin-bottom: 8px;
+    }
+
+    .form-progress-track {
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .form-progress-bar {
+      height: 100%;
+      width: 50%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--teal-700), var(--teal-600));
+      transition: width 0.25s ease;
+    }
+
+    .form-step[hidden] {
+      display: none !important;
+    }
+
+    .step-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      border-radius: var(--radius-sm);
+      background: var(--teal-50);
+      border: 1px solid #bce8e2;
+      font-size: 0.84rem;
+      color: var(--navy-900);
+    }
+
+    .step-summary button {
+      background: none;
+      border: none;
+      padding: 2px 4px;
+      color: var(--teal-700);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .form-more {
+      margin-top: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+    }
+
+    .form-more summary {
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .form-more summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .form-more-chevron {
+      flex-shrink: 0;
+      color: var(--teal-700);
+      transition: transform 0.2s ease;
+    }
+
+    .form-more[open] .form-more-chevron {
+      transform: rotate(180deg);
+    }
+
+    .form-more-body {
+      padding: 4px 14px 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .form-step-actions {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+    }
+
+    .btn-step-back {
+      padding-inline: 18px;
+      white-space: nowrap;
     }
 
     .form-grid {
@@ -2057,13 +2178,19 @@
       font-family: "Plus Jakarta Sans", sans-serif;
       font-size: 0.9rem;
       font-weight: 700;
-      box-shadow: 0 12px 28px rgba(22, 163, 74, 0.36);
-      transition: transform 0.2s ease, background-color 0.2s ease;
+      box-shadow: 0 12px 28px rgba(21, 128, 61, 0.34);
+      transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
     }
 
     .wa-float:hover {
       background: var(--wa-green-dark);
       transform: translateY(-3px);
+    }
+
+    .wa-float.is-hidden {
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
     }
 
     /* Spinner */
@@ -2211,6 +2338,10 @@
         padding: 0;
         justify-content: center;
       }
+
+      .footer {
+        padding-bottom: 96px; /* Ruang aman di atas tombol WA mengambang */
+      }
     }
 
     @media (max-width: 480px) {
@@ -2223,6 +2354,12 @@
       }
       .trust-grid {
         padding: 22px 18px;
+      }
+      .form-step-actions {
+        grid-template-columns: 1fr;
+      }
+      .form-step-actions .btn-step-back {
+        order: 2;
       }
     }
 
@@ -2243,8 +2380,20 @@
       .menu-toggle,
       .skip-link,
       .nav-links,
-      .hp-field {
+      .hp-field,
+      .form-progress,
+      .step-summary,
+      .btn-step-back,
+      #nextStepBtn {
         display: none !important;
+      }
+
+      .form-step[hidden] {
+        display: block !important;
+      }
+
+      .form-more {
+        margin-bottom: 12px;
       }
 
       .navbar {
@@ -2773,7 +2922,7 @@
 
           <!-- Paket 2 (Featured) -->
           <article class="price-card price-card--featured reveal">
-            <div class="price-badge">Best Seller</div>
+            <div class="price-badge">Paling Banyak Dipilih</div>
             <span class="price-tier">Paket 2</span>
             <h3>Full Application</h3>
             <p class="price-target">Mahasiswa siap daftar kampus &amp; beasiswa (S1/S2/S3/Non-Degree).</p>
@@ -2795,7 +2944,7 @@
             </ul>
 
             <div class="price-actions">
-              <button type="button" class="btn btn--gold btn--full js-select-pkg" data-pkg="Paket 2: Full Application (Rp 3.500.000)">Pilih Paket Best Seller</button>
+              <button type="button" class="btn btn--gold btn--full js-select-pkg" data-pkg="Paket 2: Full Application (Rp 3.500.000)">Pilih Paket Utama</button>
               <a href="#" class="btn btn--outline btn--full js-wa-link" data-wa-msg="Halo Admin ULES Taiwan Study Bridge, saya tertarik dengan *Paket 2: Full Application (Rp 3.500.000)*. Mohon info langkah pendaftaran & skema DP 50%.">Tanya via WhatsApp</a>
             </div>
           </article>
@@ -2888,7 +3037,7 @@
                 <tr>
                   <th>Fitur &amp; Layanan</th>
                   <th>Paket 1: Prep &amp; Consult</th>
-                  <th>Paket 2: Full Application (Best Seller)</th>
+                  <th>Paket 2: Full Application (Paling Banyak Dipilih)</th>
                   <th>Paket 3: VIP Landing All-In</th>
                 </tr>
               </thead>
@@ -2974,8 +3123,8 @@
 
           <div class="promo-box">
             <span class="promo-label">Potongan Khusus Alumni &amp; Mitra</span>
-            <h4>Diskon Rp 250.000 – Rp 500.000</h4>
-            <p>Tersedia bagi alumni peserta kelas ULES atau mahasiswa dari kampus mitra seperti Universitas Muhammadiyah Palopo (UM Palopo). Cantumkan status Anda di formulir asesmen di bawah.</p>
+            <h4>Diskon Rp 250.000 – Rp 500.000 (Paket 2 &amp; 3)</h4>
+            <p>Tersedia bagi alumni kelas ULES atau mahasiswa kampus mitra seperti Universitas Muhammadiyah Palopo (UM Palopo). Untuk Paket 1, ketersediaan potongan khusus dikonfirmasi admin. Cantumkan status Anda di formulir asesmen di bawah.</p>
           </div>
         </div>
       </div>
@@ -3071,11 +3220,13 @@
 
           <div class="direct-wa-card">
             <h4>Lebih nyaman diskusi langsung?</h4>
-            <p>Hubungi admin ULES Taiwan Study Bridge via WhatsApp untuk tanya jawab cepat seputar jadwal tes TOEFL, diskon alumni, atau program beasiswa.</p>
-            <a href="#" class="btn btn--wa btn--full js-wa-link" data-wa-msg="Halo Admin ULES Taiwan Study Bridge, saya ingin konsultasi awal gratis mengenai peluang kuliah & beasiswa di Taiwan.">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
-              Konsultasi Langsung via WhatsApp
+            <p>Tanya jawab singkat seputar jadwal tes TOEFL, diskon alumni, atau program beasiswa Taiwan.</p>
+            <a href="#" class="btn btn--outline btn--full js-wa-link" data-wa-msg="Halo Admin ULES Taiwan Study Bridge, saya ingin konsultasi awal gratis mengenai peluang kuliah & beasiswa di Taiwan.">
+              Chat WhatsApp Admin
             </a>
+            <div class="direct-contact-line">
+              WA: <strong id="directWaDisplay">0852-5588-9883</strong> • Email: <strong id="directEmailDisplay">ulesplp@gmail.com</strong>
+            </div>
           </div>
         </div>
 
@@ -3087,101 +3238,142 @@
               <input type="text" id="hpCompany" name="hp_company" tabindex="-1" autocomplete="off" />
             </div>
 
-            <div class="form-grid">
-              <div class="field">
-                <label for="namaLengkap">Nama Lengkap <span class="req">*</span></label>
-                <input type="text" id="namaLengkap" name="namaLengkap" autocomplete="name" maxlength="120" placeholder="Contoh: Andi Pratama" required />
+            <div class="form-progress" aria-label="Progres formulir asesmen">
+              <div class="form-progress-meta">
+                <span id="formProgressText">Langkah 1 dari 2 — Profil Target</span>
+                <span id="formProgressPct">50%</span>
               </div>
-
-              <div class="field">
-                <label for="nomorWa">Nomor WhatsApp <span class="req">*</span></label>
-                <input type="tel" id="nomorWa" name="nomorWa" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="Contoh: 081234567890" required />
-              </div>
-
-              <div class="field">
-                <label for="jenjang">Jenjang Tujuan <span class="req">*</span></label>
-                <select id="jenjang" name="jenjang" required>
-                  <option value="" disabled selected>Pilih jenjang tujuan</option>
-                  <option value="S1">S1 (Bachelor / Undergraduate)</option>
-                  <option value="S2">S2 (Master / Graduate)</option>
-                  <option value="S3">S3 (Doktoral / PhD)</option>
-                  <option value="Non-Degree">Non-Degree / Magang / Kursus</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="targetIntake">Target Keberangkatan <span class="req">*</span></label>
-                <select id="targetIntake" name="targetIntake" required>
-                  <option value="" disabled selected>Pilih jadwal intake</option>
-                  <option value="Fall Intake (September)">Fall Intake (September)</option>
-                  <option value="Spring Intake (Februari)">Spring Intake (Februari)</option>
-                  <option value="Masih Fleksibel / Konsultasi Dulu">Masih Fleksibel / Konsultasi Dulu</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="jurusan">Latar Belakang / Jurusan Terakhir <span class="req">*</span></label>
-                <input type="text" id="jurusan" name="jurusan" maxlength="150" placeholder="Contoh: S1 Manajemen / SMA IPA" required />
-              </div>
-
-              <div class="field">
-                <label for="ipk">IPK / Nilai Rata-Rata <span class="req">*</span></label>
-                <input type="text" id="ipk" name="ipk" maxlength="40" placeholder="Contoh: 3.52 (atau nilai rapor)" required />
-              </div>
-
-              <div class="field field--full">
-                <label for="skorBahasa">Skor TOEFL / IELTS Saat Ini <span class="req">*</span></label>
-                <select id="skorBahasa" name="skorBahasa" required>
-                  <option value="" disabled selected>Pilih status skor bahasa Anda</option>
-                  <option value="Belum punya / Ingin ikut kelas & tes di ULES">Belum punya / Ingin ikut kelas &amp; tes di ULES</option>
-                  <option value="TOEFL PBT/ITP < 450">TOEFL PBT/ITP &lt; 450</option>
-                  <option value="TOEFL PBT/ITP 450 - 500">TOEFL PBT/ITP 450 – 500</option>
-                  <option value="TOEFL PBT/ITP > 500">TOEFL PBT/ITP &gt; 500</option>
-                  <option value="IELTS 5.0 - 5.5">IELTS 5.0 – 5.5</option>
-                  <option value="IELTS 6.0 atau lebih">IELTS 6.0 atau lebih</option>
-                  <option value="TOEFL iBT / TOCFL / Lainnya">TOEFL iBT / TOCFL / Lainnya</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="statusMitra">Status Alumni / Kampus Mitra</label>
-                <select id="statusMitra" name="statusMitra">
-                  <option value="Umum">Umum</option>
-                  <option value="Alumni Kelas ULES">Alumni Kelas ULES</option>
-                  <option value="Mahasiswa/Alumni UM Palopo">Mahasiswa / Alumni UM Palopo</option>
-                  <option value="Kampus Mitra Lainnya">Kampus Mitra Lainnya</option>
-                </select>
-                <span class="field-hint">Opsional — untuk cek potongan khusus alumni/mitra.</span>
-              </div>
-
-              <div class="field" id="paketFieldWrap">
-                <label for="minatPaket">Paket yang Diminati</label>
-                <select id="minatPaket" name="minatPaket">
-                  <option value="Belum yakin / Konsultasi dulu">Belum yakin / Konsultasi dulu</option>
-                  <option value="Paket 1: Prep & Consult (Rp 750.000)">Paket 1: Prep &amp; Consult (Rp 750.000)</option>
-                  <option value="Paket 2: Full Application (Rp 3.500.000)">Paket 2: Full Application (Rp 3.500.000)</option>
-                  <option value="Paket 3: VIP Landing All-In (Rp 6.500.000)">Paket 3: VIP Landing All-In (Rp 6.500.000)</option>
-                </select>
-              </div>
-
-              <div class="field field--full">
-                <label for="catatan">Target Jurusan / Pertanyaan Tambahan <span class="label-optional">(Opsional)</span></label>
-                <textarea id="catatan" name="catatan" maxlength="1000" placeholder="Contoh: Tertarik jurusan Pendidikan/Manajemen di area Hualien atau Taipei, atau ingin tanya jadwal kelas TOEFL."></textarea>
+              <div class="form-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" id="formProgressTrack">
+                <div class="form-progress-bar" id="formProgressBar"></div>
               </div>
             </div>
 
-            <div class="mitra-alert" id="mitraAlert" role="status">
-              Anda berpeluang mendapatkan potongan khusus alumni/mitra (Rp 250.000 – Rp 500.000) setelah verifikasi oleh admin ULES.
+            <!-- Langkah 1: 3 pilihan cepat tanpa mengetik -->
+            <div class="form-step" id="formStep1">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="jenjang">Jenjang Tujuan <span class="req">*</span></label>
+                  <select id="jenjang" name="jenjang" required>
+                    <option value="" disabled selected>Pilih jenjang tujuan</option>
+                    <option value="S1">S1 (Bachelor / Undergraduate)</option>
+                    <option value="S2">S2 (Master / Graduate)</option>
+                    <option value="S3">S3 (Doktoral / PhD)</option>
+                    <option value="Non-Degree">Non-Degree / Magang / Kursus</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="targetIntake">Target Keberangkatan <span class="req">*</span></label>
+                  <select id="targetIntake" name="targetIntake" required>
+                    <option value="" disabled selected>Pilih jadwal intake</option>
+                    <option value="Fall Intake (September)">Fall Intake (September)</option>
+                    <option value="Spring Intake (Februari)">Spring Intake (Februari)</option>
+                    <option value="Masih Fleksibel / Konsultasi Dulu">Masih Fleksibel / Konsultasi Dulu</option>
+                  </select>
+                </div>
+
+                <div class="field field--full">
+                  <label for="skorBahasa">Skor TOEFL / IELTS Saat Ini <span class="req">*</span></label>
+                  <select id="skorBahasa" name="skorBahasa" required>
+                    <option value="" disabled selected>Pilih status skor bahasa Anda</option>
+                    <option value="Belum punya / Ingin ikut kelas & tes di ULES">Belum punya / Ingin ikut kelas &amp; tes di ULES</option>
+                    <option value="TOEFL PBT/ITP < 450">TOEFL PBT/ITP &lt; 450</option>
+                    <option value="TOEFL PBT/ITP 450 - 500">TOEFL PBT/ITP 450 – 500</option>
+                    <option value="TOEFL PBT/ITP > 500">TOEFL PBT/ITP &gt; 500</option>
+                    <option value="IELTS 5.0 - 5.5">IELTS 5.0 – 5.5</option>
+                    <option value="IELTS 6.0 atau lebih">IELTS 6.0 atau lebih</option>
+                    <option value="TOEFL iBT / TOCFL / Lainnya">TOEFL iBT / TOCFL / Lainnya</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-submit-row">
+                <button type="button" class="btn btn--gold btn--full" id="nextStepBtn">Lanjut: Isi Kontak &amp; Hasil →</button>
+                <p class="form-privacy">Gratis &amp; hanya butuh ±30 detik — tidak ada kewajiban pembayaran.</p>
+              </div>
+            </div>
+
+            <!-- Langkah 2: Kontak inti + detail opsional -->
+            <div class="form-step" id="formStep2" hidden>
+              <div class="step-summary">
+                <span id="stepSummaryText">Profil target dipilih</span>
+                <button type="button" id="prevStepBtnSummary">Ubah</button>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="namaLengkap">Nama Lengkap <span class="req">*</span></label>
+                  <input type="text" id="namaLengkap" name="namaLengkap" autocomplete="name" maxlength="120" placeholder="Contoh: Andi Pratama" required />
+                </div>
+
+                <div class="field">
+                  <label for="nomorWa">Nomor WhatsApp <span class="req">*</span></label>
+                  <input type="tel" id="nomorWa" name="nomorWa" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="Contoh: 081234567890" required />
+                </div>
+              </div>
+
+              <details class="form-more" id="formMoreDetails">
+                <summary>
+                  <span>Detail Akademik, Paket &amp; Diskon Mitra (Opsional)</span>
+                  <svg class="form-more-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <div class="form-more-body">
+                  <div class="form-grid">
+                    <div class="field">
+                      <label for="jurusan">Latar Belakang / Jurusan Terakhir <span class="label-optional">(Opsional)</span></label>
+                      <input type="text" id="jurusan" name="jurusan" maxlength="150" placeholder="Contoh: S1 Manajemen / SMA IPA" />
+                    </div>
+
+                    <div class="field">
+                      <label for="ipk">IPK / Nilai Rata-Rata <span class="label-optional">(Opsional)</span></label>
+                      <input type="text" id="ipk" name="ipk" maxlength="40" placeholder="Contoh: 3.52 (atau nilai rapor)" />
+                    </div>
+
+                    <div class="field">
+                      <label for="statusMitra">Status Alumni / Kampus Mitra</label>
+                      <select id="statusMitra" name="statusMitra">
+                        <option value="Umum">Umum</option>
+                        <option value="Alumni Kelas ULES">Alumni Kelas ULES</option>
+                        <option value="Mahasiswa/Alumni UM Palopo">Mahasiswa / Alumni UM Palopo</option>
+                        <option value="Kampus Mitra Lainnya">Kampus Mitra Lainnya</option>
+                      </select>
+                      <span class="field-hint">Opsional — untuk cek potongan khusus Paket 2 &amp; 3.</span>
+                    </div>
+
+                    <div class="field" id="paketFieldWrap">
+                      <label for="minatPaket">Paket yang Diminati</label>
+                      <select id="minatPaket" name="minatPaket">
+                        <option value="Belum yakin / Konsultasi dulu">Belum yakin / Konsultasi dulu</option>
+                        <option value="Paket 1: Prep & Consult (Rp 750.000)">Paket 1: Prep &amp; Consult (Rp 750.000)</option>
+                        <option value="Paket 2: Full Application (Rp 3.500.000)">Paket 2: Full Application (Rp 3.500.000)</option>
+                        <option value="Paket 3: VIP Landing All-In (Rp 6.500.000)">Paket 3: VIP Landing All-In (Rp 6.500.000)</option>
+                      </select>
+                    </div>
+
+                    <div class="field field--full">
+                      <label for="catatan">Target Jurusan / Pertanyaan Tambahan <span class="label-optional">(Opsional)</span></label>
+                      <textarea id="catatan" name="catatan" maxlength="1000" placeholder="Contoh: Tertarik jurusan Pendidikan/Manajemen di area Hualien atau Taipei, atau ingin tanya jadwal kelas TOEFL."></textarea>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <div class="mitra-alert" id="mitraAlert" role="status">
+                Anda berpeluang mendapatkan potongan khusus alumni/mitra Rp 250.000 – Rp 500.000 untuk Paket 2 &amp; 3 setelah verifikasi admin (untuk Paket 1 dikonfirmasi terpisah).
+              </div>
+
+              <div class="form-submit-row">
+                <div class="form-step-actions">
+                  <button type="button" class="btn btn--outline btn-step-back" id="prevStepBtn">← Kembali</button>
+                  <button type="submit" class="btn btn--gold btn--full" id="submitBtn">
+                    <span id="submitBtnText">Kirim Formulir Asesmen Awal</span>
+                  </button>
+                </div>
+                <p class="form-privacy">Data Anda hanya digunakan tim ULES untuk pemetaan studi &amp; tidak dibagikan ke pihak ketiga. Ketentuan layanan &amp; pengembalian dana diatur transparan di dalam <em>Service Agreement</em> sebelum pembayaran DP.</p>
+              </div>
             </div>
 
             <div class="form-error" id="formError" role="alert"></div>
-
-            <div class="form-submit-row">
-              <button type="submit" class="btn btn--gold btn--full" id="submitBtn">
-                <span id="submitBtnText">Kirim Formulir Asesmen Awal</span>
-              </button>
-              <p class="form-privacy">Data Anda hanya digunakan oleh tim ULES untuk pemetaan studi &amp; konsultasi awal.</p>
-            </div>
           </form>
 
           <!-- Confirmation State -->
@@ -3206,11 +3398,11 @@
             <div class="result-summary" id="resultSummary"></div>
 
             <div class="result-actions">
+              <a href="#" class="btn btn--wa btn--full" id="resultWaBtn" target="_blank" rel="noopener noreferrer">
+                Konfirmasi &amp; Kirim Ringkasan ke WhatsApp Admin
+              </a>
               <a href="tracker.html" class="btn btn--navy btn--full" id="resultTrackerBtn" hidden>
                 Lacak Status di Tracker →
-              </a>
-              <a href="#" class="btn btn--wa btn--full" id="resultWaBtn" target="_blank" rel="noopener noreferrer">
-                Kirim Ringkasan ke WhatsApp Admin
               </a>
               <button type="button" class="btn btn--outline btn--full" id="copySummaryBtn">Salin Ringkasan Teks</button>
               <button type="button" class="btn btn--outline btn--full" id="resetFormBtn">Isi Ulang Formulir</button>
@@ -3388,6 +3580,18 @@
       const footerAddress = document.getElementById("footerAddress");
       if (footerAddress) footerAddress.textContent = CONFIG.officeAddress;
 
+      // Sinkron kontak langsung di samping formulir
+      const directEmailDisplay = document.getElementById("directEmailDisplay");
+      if (directEmailDisplay) directEmailDisplay.textContent = CONFIG.officialEmail;
+      const directWaDisplay = document.getElementById("directWaDisplay");
+      if (directWaDisplay) {
+        const rawWa = String(CONFIG.whatsappNumber).replace(/[^\d]/g, "");
+        const localWa = rawWa.startsWith("62") ? `0${rawWa.slice(2)}` : rawWa;
+        directWaDisplay.textContent = localWa.length >= 10
+          ? `${localWa.slice(0, 4)}-${localWa.slice(4, 8)}-${localWa.slice(8)}`
+          : localWa;
+      }
+
       // Sinkron kuota kampus Paket 3 & catatan kaki
       document.querySelectorAll(".js-pkg3-quota").forEach((el) => {
         el.textContent = CONFIG.paket3CampusQuota;
@@ -3471,6 +3675,21 @@
         trackedSections.forEach((sec) => spyObserver.observe(sec));
       }
 
+      // Sembunyikan tombol WA mengambang saat area formulir atau footer terlihat
+      const waFloat = document.querySelector(".wa-float");
+      const waHideZones = [document.getElementById("cek-peluang"), document.querySelector("footer")].filter(Boolean);
+      if (waFloat && waHideZones.length && "IntersectionObserver" in window) {
+        const activeZones = new Set();
+        const waObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) activeZones.add(entry.target);
+            else activeZones.delete(entry.target);
+          });
+          waFloat.classList.toggle("is-hidden", activeZones.size > 0);
+        }, { threshold: 0.12 });
+        waHideZones.forEach((el) => waObserver.observe(el));
+      }
+
       // Referensi elemen formulir
       const paketSelect = document.getElementById("minatPaket");
       const paketWrap = document.getElementById("paketFieldWrap");
@@ -3484,7 +3703,11 @@
       statusMitraSelect.addEventListener("change", updateMitraAlert);
       updateMitraAlert();
 
+      const formMoreDetails = document.getElementById("formMoreDetails");
+      let currentStep = 1;
+
       function selectPackageInForm(pkgName, statusValue) {
+        if (formMoreDetails) formMoreDetails.open = true;
         if (paketSelect && pkgName) {
           paketSelect.value = pkgName;
           paketWrap.classList.add("is-highlight");
@@ -3495,7 +3718,8 @@
           updateMitraAlert();
         }
         document.getElementById("cek-peluang").scrollIntoView({ behavior: "smooth" });
-        setTimeout(() => document.getElementById("namaLengkap").focus({ preventScroll: true }), 450);
+        const focusTarget = currentStep === 2 ? document.getElementById("namaLengkap") : document.getElementById("jenjang");
+        if (focusTarget) setTimeout(() => focusTarget.focus({ preventScroll: true }), 450);
       }
 
       // Tombol pilih paket pada kartu harga
@@ -3526,17 +3750,12 @@
         if (!pkg.installment) {
           simDpLabel.textContent = "Pembayaran Awal";
           simFinalLabel.textContent = "Saat LoA Terbit";
-          if (isMitra) {
-            simTotal.textContent = `${formatRupiah(pkg.base)}*`;
-            simDp.textContent = "Konfirmasi Admin";
-            simFinal.textContent = "—";
-            simNote.textContent = "Paket 1 dibayar upfront (tanpa termin). Potongan khusus alumni/mitra Rp 250.000 – Rp 500.000 diverifikasi dan dikonfirmasi admin sesuai paket yang diambil.";
-          } else {
-            simTotal.textContent = formatRupiah(pkg.base);
-            simDp.textContent = `${formatRupiah(pkg.base)} (100%)`;
-            simFinal.textContent = "Rp 0";
-            simNote.textContent = "Paket 1 merupakan biaya konsultasi tetap (upfront fee), tidak menggunakan skema termin 50%/50%.";
-          }
+          simTotal.textContent = formatRupiah(pkg.base);
+          simDp.textContent = `${formatRupiah(pkg.base)} (100%)`;
+          simFinal.textContent = "Rp 0";
+          simNote.textContent = isMitra
+            ? "Paket 1 bertarif tetap upfront (tanpa termin 50%/50%). Diskon alumni/mitra Rp 250.000 – Rp 500.000 berlaku khusus Paket 2 & Paket 3; bila ada potongan khusus kelas/tes ULES untuk Paket 1, nominalnya dikonfirmasi admin."
+            : "Paket 1 merupakan biaya konsultasi tetap (upfront fee), tidak menggunakan skema termin 50%/50%.";
           return;
         }
 
@@ -3602,7 +3821,36 @@
       let lastTrackerCode = "";
       const defaultTrackerHintHtml = trackerHint.innerHTML;
 
-      const validationRules = [
+      const formStep1 = document.getElementById("formStep1");
+      const formStep2 = document.getElementById("formStep2");
+      const formProgressText = document.getElementById("formProgressText");
+      const formProgressPct = document.getElementById("formProgressPct");
+      const formProgressBar = document.getElementById("formProgressBar");
+      const formProgressTrack = document.getElementById("formProgressTrack");
+      const stepSummaryText = document.getElementById("stepSummaryText");
+      const nextStepBtn = document.getElementById("nextStepBtn");
+      const prevStepBtn = document.getElementById("prevStepBtn");
+      const prevStepBtnSummary = document.getElementById("prevStepBtnSummary");
+
+      const step1Rules = [
+        {
+          el: jenjangEl,
+          check: (v) => Boolean(v),
+          msg: "Pilih jenjang studi tujuan."
+        },
+        {
+          el: intakeEl,
+          check: (v) => Boolean(v),
+          msg: "Pilih target keberangkatan (intake)."
+        },
+        {
+          el: skorEl,
+          check: (v) => Boolean(v),
+          msg: "Pilih status skor TOEFL / IELTS Anda saat ini."
+        }
+      ];
+
+      const step2Rules = [
         {
           el: namaEl,
           check: (v) => v.length >= 2,
@@ -3616,33 +3864,51 @@
             return /^[\d+\-\s()]+$/.test(v) && digits.length >= 9 && digits.length <= 16;
           },
           msg: "Masukkan nomor WhatsApp aktif yang valid (9–16 digit angka)."
-        },
-        {
-          el: jenjangEl,
-          check: (v) => Boolean(v),
-          msg: "Pilih jenjang studi tujuan."
-        },
-        {
-          el: intakeEl,
-          check: (v) => Boolean(v),
-          msg: "Pilih target keberangkatan (intake)."
-        },
-        {
-          el: jurusanEl,
-          check: (v) => v.length >= 2,
-          msg: "Isi jurusan atau latar belakang pendidikan terakhir."
-        },
-        {
-          el: ipkEl,
-          check: (v) => Boolean(v),
-          msg: "Isi IPK atau nilai rata-rata rapor."
-        },
-        {
-          el: skorEl,
-          check: (v) => Boolean(v),
-          msg: "Pilih status skor TOEFL / IELTS Anda saat ini."
         }
       ];
+
+      const validationRules = [...step1Rules, ...step2Rules];
+
+      function updateStepSummary() {
+        if (!stepSummaryText) return;
+        const j = jenjangEl.value || "—";
+        const i = intakeEl.value ? intakeEl.value.replace(/\s*\([^)]*\)/, "") : "—";
+        const s = skorEl.value ? skorEl.value.replace("Belum punya / Ingin ikut kelas & tes di ULES", "Belum punya skor") : "—";
+        stepSummaryText.textContent = `${j} • ${i} • ${s}`;
+      }
+
+      function goToStep(step, shouldFocus = true) {
+        currentStep = step === 2 ? 2 : 1;
+        if (formStep1) formStep1.hidden = currentStep !== 1;
+        if (formStep2) formStep2.hidden = currentStep !== 2;
+        if (formProgressText) {
+          formProgressText.textContent = currentStep === 1
+            ? "Langkah 1 dari 2 — Profil Target"
+            : "Langkah 2 dari 2 — Kontak & Detail";
+        }
+        const pct = currentStep === 1 ? "50" : "100";
+        if (formProgressPct) formProgressPct.textContent = `${pct}%`;
+        if (formProgressBar) formProgressBar.style.width = `${pct}%`;
+        if (formProgressTrack) formProgressTrack.setAttribute("aria-valuenow", pct);
+        if (currentStep === 2) updateStepSummary();
+        clearError();
+        if (shouldFocus) {
+          const target = currentStep === 2 ? namaEl : jenjangEl;
+          if (target) setTimeout(() => target.focus({ preventScroll: true }), 80);
+        }
+      }
+
+      // Pastikan panel detail opsional ikut terbuka saat mencetak PDF
+      if (formMoreDetails) {
+        let wasOpenBeforePrint = false;
+        window.addEventListener("beforeprint", () => {
+          wasOpenBeforePrint = formMoreDetails.open;
+          formMoreDetails.open = true;
+        });
+        window.addEventListener("afterprint", () => {
+          formMoreDetails.open = wasOpenBeforePrint;
+        });
+      }
 
       function showError(msg) {
         formError.textContent = msg;
@@ -3708,9 +3974,11 @@
         rows.push(
           ["Nama", data.namaLengkap],
           ["WhatsApp", data.nomorWa],
-          ["Jenjang", data.jenjang],
-          ["Jurusan / Latar Belakang", data.jurusan],
-          ["IPK / Nilai", data.ipk],
+          ["Jenjang", data.jenjang]
+        );
+        if (data.jurusan && data.jurusan !== "Belum diisi") rows.push(["Jurusan / Latar Belakang", data.jurusan]);
+        if (data.ipk && data.ipk !== "Belum diisi") rows.push(["IPK / Nilai", data.ipk]);
+        rows.push(
           ["Skor Bahasa", data.skorBahasa],
           ["Target Intake", data.targetIntake],
           ["Status Mitra / Alumni", data.statusMitra],
@@ -3739,9 +4007,11 @@
         lines.push(
           `• Nama: ${data.namaLengkap}`,
           `• No. WA: ${data.nomorWa}`,
-          `• Jenjang Tujuan: ${data.jenjang}`,
-          `• Jurusan / Latar Belakang: ${data.jurusan}`,
-          `• IPK / Nilai: ${data.ipk}`,
+          `• Jenjang Tujuan: ${data.jenjang}`
+        );
+        if (data.jurusan && data.jurusan !== "Belum diisi") lines.push(`• Jurusan / Latar Belakang: ${data.jurusan}`);
+        if (data.ipk && data.ipk !== "Belum diisi") lines.push(`• IPK / Nilai: ${data.ipk}`);
+        lines.push(
           `• Skor TOEFL / IELTS: ${data.skorBahasa}`,
           `• Target Intake: ${data.targetIntake}`,
           `• Status Alumni/Mitra: ${data.statusMitra}`,
@@ -3757,6 +4027,48 @@
         copySummaryBtn.hidden = false;
         trackerHint.innerHTML = defaultTrackerHintHtml;
       }
+
+      function validateRuleSet(rules) {
+        let firstInvalidEl = null;
+        let firstInvalidMsg = "";
+        let invalidCount = 0;
+
+        rules.forEach(({ el, check, msg }) => {
+          const val = el.value.trim();
+          if (!check(val)) {
+            setFieldError(el, msg);
+            invalidCount += 1;
+            if (!firstInvalidEl) {
+              firstInvalidEl = el;
+              firstInvalidMsg = msg;
+            }
+          }
+        });
+
+        if (firstInvalidEl) {
+          showError(
+            invalidCount === 1
+              ? firstInvalidMsg
+              : `Mohon periksa kembali ${invalidCount} kolom yang ditandai merah.`
+          );
+          firstInvalidEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(() => firstInvalidEl.focus({ preventScroll: true }), 260);
+          return false;
+        }
+        return true;
+      }
+
+      if (nextStepBtn) {
+        nextStepBtn.addEventListener("click", () => {
+          clearError();
+          step1Rules.forEach(({ el }) => clearFieldError(el));
+          if (validateRuleSet(step1Rules)) {
+            goToStep(2);
+          }
+        });
+      }
+      if (prevStepBtn) prevStepBtn.addEventListener("click", () => goToStep(1));
+      if (prevStepBtnSummary) prevStepBtnSummary.addEventListener("click", () => goToStep(1));
 
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -3779,31 +4091,17 @@
           return;
         }
 
-        // 2. Validasi seluruh kolom wajib + fokus otomatis ke kolom pertama yang salah
-        let firstInvalidEl = null;
-        let firstInvalidMsg = "";
-        let invalidCount = 0;
-
-        validationRules.forEach(({ el, check, msg }) => {
-          const val = el.value.trim();
-          if (!check(val)) {
-            setFieldError(el, msg);
-            invalidCount += 1;
-            if (!firstInvalidEl) {
-              firstInvalidEl = el;
-              firstInvalidMsg = msg;
-            }
-          }
-        });
-
-        if (firstInvalidEl) {
-          showError(
-            invalidCount === 1
-              ? firstInvalidMsg
-              : `Mohon periksa kembali ${invalidCount} kolom yang ditandai merah.`
-          );
-          firstInvalidEl.scrollIntoView({ behavior: "smooth", block: "center" });
-          setTimeout(() => firstInvalidEl.focus({ preventScroll: true }), 260);
+        // 2. Validasi bertahap: bila masih di Langkah 1, validasi & lanjut ke Langkah 2
+        if (currentStep === 1) {
+          if (validateRuleSet(step1Rules)) goToStep(2);
+          return;
+        }
+        if (!validateRuleSet(step1Rules)) {
+          goToStep(1, false);
+          validateRuleSet(step1Rules);
+          return;
+        }
+        if (!validateRuleSet(step2Rules)) {
           return;
         }
 
@@ -3819,8 +4117,8 @@
           nomorWa: waEl.value.trim(),
           jenjang: jenjangEl.value,
           targetIntake: intakeEl.value,
-          jurusan: jurusanEl.value.trim(),
-          ipk: ipkEl.value.trim(),
+          jurusan: jurusanEl.value.trim() || "Belum diisi",
+          ipk: ipkEl.value.trim() || "Belum diisi",
           skorBahasa: skorEl.value,
           statusMitra: statusMitraSelect.value,
           minatPaket: paketSelect.value,
@@ -3887,33 +4185,30 @@
               respJson = JSON.parse(rawText);
             } catch (_) {}
 
-            if (!response.ok) {
-              sheetStatus = "server-error";
-            } else if (!respJson || typeof respJson !== "object") {
-              // HTTP 200 tetapi bukan JSON (mis. halaman HTML error/login Apps Script)
+            if (!response.ok || !respJson || typeof respJson !== "object") {
               sheetStatus = "server-error";
             } else if (
-              respJson.ok === false ||
-              respJson.success === false ||
-              respJson.status === "error"
+              respJson &&
+              (respJson.ok === false || respJson.success === false || respJson.status === "error")
             ) {
               sheetStatus = "server-error";
               if (respJson.message || respJson.error) {
                 serverErrorMsg = String(respJson.message || respJson.error).slice(0, 140);
               }
             } else {
-              const rawCode =
+              const rawCode = respJson && (
                 respJson.kodeAplikasi ??
                 respJson.kode ??
                 respJson.appCode ??
                 respJson.trackerCode ??
                 respJson.id ??
-                (respJson.data && (respJson.data.kodeAplikasi ?? respJson.data.id));
+                (respJson.data && (respJson.data.kodeAplikasi ?? respJson.data.id))
+              );
               const candidateCode = rawCode != null ? String(rawCode).trim() : "";
               if (/^[A-Za-z0-9_-]{3,32}$/.test(candidateCode)) {
                 trackerCode = candidateCode;
               }
-              if (respJson.wa4 != null) {
+              if (respJson && respJson.wa4 != null) {
                 const respWa4 = String(respJson.wa4).replace(/[^\d]/g, "").slice(-4);
                 if (respWa4.length === 4) wa4 = respWa4;
               }
@@ -3955,7 +4250,7 @@
         if (sheetStatus === "sent-with-code") {
           const trackerUrl = `tracker.html?id=${encodeURIComponent(trackerCode)}&wa4=${encodeURIComponent(wa4)}`;
           resultTitle.textContent = "Asesmen Berhasil Terkirim!";
-          resultSubtitle.textContent = "Data Anda telah tersimpan di sistem resmi ULES. Simpan Kode Aplikasi di bawah untuk memantau progres secara langsung, lalu lanjutkan konfirmasi ke WhatsApp.";
+          resultSubtitle.textContent = "Data Anda telah tersimpan di sistem resmi ULES. Konfirmasi ke WhatsApp Admin agar segera ditindaklanjuti, dan simpan Kode Aplikasi di bawah untuk melacak progres.";
           resultTrackerCode.textContent = trackerCode;
           resultTrackerWa4.textContent = wa4;
           resultTrackerBtn.href = trackerUrl;
@@ -4015,6 +4310,8 @@
         clearError();
         clearAllFieldErrors();
         updateMitraAlert();
+        if (formMoreDetails) formMoreDetails.open = false;
+        goToStep(1, false);
         formLoadedAt = Date.now();
         lastPlainSummary = "";
         lastTrackerCode = "";
