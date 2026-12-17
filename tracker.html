@@ -6,6 +6,7 @@
   <title>Tracker Status Aplikasi — ULES Taiwan Study Bridge</title>
   <meta name="description" content="Cek progres aplikasi kuliah & beasiswa Taiwan Anda secara real-time di ULES Taiwan Study Bridge (Review → Translate → Submitted → LoA)." />
   <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
   <meta name="theme-color" content="#0b1f3a" />
   <link rel="icon" type="image/png" href="logoules.png" />
 
@@ -22,12 +23,12 @@
       --teal-700: #0f6e68;
       --teal-600: #0f827a;
       --teal-50: #ecf9f7;
-      --gold-600: #c28518;
+      --gold-600: #8a5a08;
       --gold-500: #dfa026;
       --gold-400: #f1ba4b;
       --gold-50: #fef8ea;
-      --wa-green: #16a34a;
-      --wa-green-dark: #15803d;
+      --wa-green: #15803d;
+      --wa-green-dark: #166534;
 
       --bg-page: #f8fafc;
       --bg-surface: #ffffff;
@@ -37,7 +38,7 @@
 
       --text-main: #0f172a;
       --text-body: #334155;
-      --text-muted: #64748b;
+      --text-muted: #475569;
 
       --radius-sm: 10px;
       --radius-md: 16px;
@@ -73,6 +74,7 @@
     button, input { font-family: inherit; font-size: inherit; }
 
     :focus-visible { outline: 2.5px solid var(--teal-600); outline-offset: 2px; }
+    #resNama:focus:not(:focus-visible) { outline: none; }
 
     .container {
       width: 100%;
@@ -154,7 +156,7 @@
     }
 
     .hero p {
-      color: rgba(226, 232, 240, 0.88);
+      color: rgba(226, 232, 240, 0.92);
       max-width: 580px;
       margin-inline: auto;
       font-size: 0.96rem;
@@ -192,6 +194,7 @@
       color: var(--text-main); background: #ffffff;
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
+    #kodeInput { text-transform: uppercase; }
     .field input:focus {
       outline: none; border-color: var(--teal-600);
       box-shadow: 0 0 0 3.5px rgba(15, 130, 122, 0.14);
@@ -203,6 +206,8 @@
       color: var(--text-muted);
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
     }
+    .helper-link { color: var(--teal-700); font-weight: 600; }
+    .helper-link:hover { text-decoration: underline; }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -235,7 +240,7 @@
     }
     .alert.show { display: block; }
     .alert--error { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; }
-    .alert--warn { background: var(--gold-50); border: 1px solid #f3d693; color: #854d0e; }
+    .alert--warn { background: var(--gold-50); border: 1px solid #f3d693; color: var(--gold-600); }
 
     /* Result Card */
     .result-card { display: none; }
@@ -256,6 +261,8 @@
 
     .result-head h2 { font-size: 1.4rem; font-weight: 800; color: var(--navy-900); }
 
+    #specialNotice { margin-top: 0; margin-bottom: 20px; }
+
     .status-badge {
       display: inline-flex; align-items: center; gap: 7px;
       padding: 6px 14px; border-radius: var(--radius-pill);
@@ -264,7 +271,7 @@
       border: 1px solid #bce8e2;
       white-space: nowrap;
     }
-    .status-badge--warn { background: var(--gold-50); color: #92400e; border-color: #f3d693; }
+    .status-badge--warn { background: var(--gold-50); color: var(--gold-600); border-color: #f3d693; }
     .status-badge--done { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
 
     /* Stepper */
@@ -324,11 +331,12 @@
 
     .step.is-alert {
       background: #fffbeb;
-      border-color: #f59e0b;
+      border-color: #d97706;
     }
     .step.is-alert .step-circle {
-      background: #f59e0b; border-color: #f59e0b; color: #ffffff;
+      background: #b45309; border-color: #b45309; color: #ffffff;
     }
+    .step.is-alert strong { color: #78350f; }
 
     /* Detail Grid */
     .detail-grid {
@@ -344,6 +352,7 @@
       border-radius: var(--radius-sm);
       padding: 13px 15px;
     }
+    .detail-item--full { grid-column: 1 / -1; }
     .detail-item span {
       display: block; font-size: 0.74rem; font-weight: 700;
       text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-muted);
@@ -364,12 +373,24 @@
       font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.03em;
       color: #0369a1; margin-bottom: 4px;
     }
-    .note-panel p { font-size: 0.92rem; color: var(--text-main); }
+    .note-panel p {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
 
     .result-actions {
       display: flex; flex-wrap: wrap; gap: 12px;
     }
     .result-actions .btn { flex: 1; min-width: 210px; }
+
+    .share-note {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
 
     /* Guide box */
     .guide-card {
@@ -387,7 +408,7 @@
     /* Footer */
     footer {
       background: var(--navy-950);
-      color: rgba(203, 213, 225, 0.85);
+      color: rgba(203, 213, 225, 0.9);
       padding-block: 24px;
       font-size: 0.82rem;
     }
@@ -440,8 +461,8 @@
         </div>
       </a>
 
-      <a href="index.html" class="back-link">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+      <a href="index.html" class="back-link" aria-label="Kembali ke Beranda">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
         <span>Kembali ke Beranda</span>
       </a>
     </div>
@@ -463,7 +484,7 @@
           <div class="lookup-grid">
             <div class="field">
               <label for="kodeInput">Kode Aplikasi</label>
-              <input type="text" id="kodeInput" placeholder="Contoh: TW26-001" autocomplete="off" required />
+              <input type="text" id="kodeInput" placeholder="Contoh: TW26-001" maxlength="32" autocomplete="off" required />
             </div>
 
             <div class="field">
@@ -479,7 +500,7 @@
 
         <div class="helper-row">
           <span>Kode Aplikasi dikirim Admin ULES melalui WhatsApp setelah formulir asesmen / kontrak diverifikasi.</span>
-          <a href="#" id="askCodeLink" style="color:var(--teal-700); font-weight:600;">Lupa Kode Aplikasi?</a>
+          <a href="#" id="askCodeLink" class="helper-link">Lupa Kode Aplikasi?</a>
         </div>
 
         <div class="alert alert--error" id="errorBox" role="alert"></div>
@@ -489,13 +510,13 @@
       <section class="card result-card" id="resultCard" aria-live="polite">
         <div class="result-head">
           <div>
-            <div class="code-tag" id="resKode">TW26-001</div>
-            <h2 id="resNama">Andi P.</h2>
+            <div class="code-tag" id="resKode">-</div>
+            <h2 id="resNama" tabindex="-1">-</h2>
           </div>
           <span class="status-badge" id="resBadge">Review</span>
         </div>
 
-        <div class="alert alert--warn" id="specialNotice" style="margin-top:0; margin-bottom:20px;"></div>
+        <div class="alert alert--warn" id="specialNotice"></div>
 
         <!-- 4 Tahap Utama -->
         <div class="stepper" id="stepper" aria-label="Tahapan Aplikasi">
@@ -546,7 +567,7 @@
             <span>Kampus Target</span>
             <strong id="resKampus">Sedang dikurasi</strong>
           </div>
-          <div class="detail-item" style="grid-column: 1 / -1;">
+          <div class="detail-item detail-item--full">
             <span>Terakhir Diperbarui</span>
             <strong id="resUpdated">-</strong>
           </div>
@@ -561,6 +582,7 @@
           <a href="#" class="btn btn--wa" id="waFollowUpBtn" target="_blank" rel="noopener noreferrer">Tanya Admin tentang Status Ini</a>
           <button type="button" class="btn btn--outline" id="copyLinkBtn">Salin Tautan Tracking</button>
         </div>
+        <p class="share-note">Catatan privasi: Tautan tracking memuat 4 digit terakhir nomor WhatsApp Anda—simpan atau bagikan hanya kepada pemilik aplikasi.</p>
       </section>
 
       <!-- Penjelasan singkat tahap -->
@@ -598,27 +620,106 @@
       return `https://wa.me/${clean}?text=${encodeURIComponent(msg)}`;
     }
 
+    async function copyPlainText(text) {
+      if (window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) {}
+      }
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      ta.style.top = "0";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      let ok = false;
+      try {
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        ok = Boolean(document.execCommand("copy"));
+      } catch (_) {
+        ok = false;
+      } finally {
+        ta.remove();
+      }
+      return ok;
+    }
+
     function mapStatus(rawStatus) {
-      const s = String(rawStatus || "Review").trim().toLowerCase();
-      if (s.includes("visa") || s.includes("landing") || s.includes("selesai")) {
-        return { stepIndex: 4, allDone: true, label: rawStatus, badgeClass: "status-badge--done", notice: "Selamat! Seluruh tahapan aplikasi hingga LoA telah selesai. Koordinasikan jadwal visa & keberangkatan bersama Tim ULES." };
+      const clean = String(rawStatus || "Review").trim() || "Review";
+      const s = clean.toLowerCase();
+
+      const exact = {
+        review:    { stepIndex: 0, allDone: false, label: "Review", badgeClass: "", notice: "" },
+        revisi:    { stepIndex: 0, allDone: false, isAlert: true, label: "Revisi", badgeClass: "status-badge--warn", notice: "Ada berkas atau data yang memerlukan revisi/lengkapan dari Anda. Silakan cek catatan progres di bawah atau hubungi Admin." },
+        translate: { stepIndex: 1, allDone: false, label: "Translate", badgeClass: "", notice: "" },
+        submitted: { stepIndex: 2, allDone: false, label: "Submitted", badgeClass: "", notice: "" },
+        interview: { stepIndex: 2, allDone: false, label: "Interview", badgeClass: "", notice: "" },
+        loa:       { stepIndex: 3, allDone: true, label: "LoA", badgeClass: "status-badge--done", notice: "Selamat! Letter of Acceptance (LoA) Anda telah terbit. Tim ULES akan memandu tahap pelunasan (bila berlaku) dan pengurusan visa." },
+        visa:      { stepIndex: 4, allDone: true, label: "Visa", badgeClass: "status-badge--done", notice: "Selamat! Seluruh tahapan aplikasi hingga LoA telah selesai. Koordinasikan jadwal visa & keberangkatan bersama Tim ULES." },
+        landing:   { stepIndex: 4, allDone: true, label: "Landing", badgeClass: "status-badge--done", notice: "Selamat! Seluruh tahapan aplikasi hingga keberangkatan telah selesai." },
+        selesai:   { stepIndex: 4, allDone: true, label: "Selesai", badgeClass: "status-badge--done", notice: "Selamat! Seluruh tahapan aplikasi Anda telah selesai." },
+        deferral:  { stepIndex: -1, allDone: false, label: "Deferral", badgeClass: "status-badge--warn", notice: "Aplikasi ditunda ke intake berikutnya. Hubungi Admin ULES via WhatsApp untuk jadwal re-apply / deferral." },
+        ditolak:   { stepIndex: -1, allDone: false, label: "Ditolak", badgeClass: "status-badge--warn", notice: "Silakan hubungi Admin ULES melalui WhatsApp untuk pembahasan evaluasi dan opsi re-apply." },
+        batal:     { stepIndex: -1, allDone: false, label: "Batal", badgeClass: "status-badge--warn", notice: "Aplikasi ini berstatus batal. Hubungi Admin ULES bila Anda membutuhkan informasi lebih lanjut." }
+      };
+      if (exact[s]) return exact[s];
+
+      // 1. Cek status batal/negatif lebih dulu agar tidak kalah oleh kata tahap lain
+      if (/batal|ditolak|deferral|gagal|tidak lolos/.test(s)) {
+        return {
+          stepIndex: -1,
+          allDone: false,
+          label: clean,
+          badgeClass: "status-badge--warn",
+          notice: "Silakan hubungi Admin ULES melalui WhatsApp untuk pembahasan opsi lanjutan atau re-apply."
+        };
       }
-      if (s.includes("loa") || s.includes("diterima") || s.includes("accepted")) {
-        return { stepIndex: 3, allDone: true, label: "LoA", badgeClass: "status-badge--done", notice: "Selamat! Letter of Acceptance (LoA) Anda telah terbit. Tim ULES akan memandu tahap pelunasan (bila berlaku) dan pengurusan visa." };
+
+      // 2. Cek status menunggu/revisi/belum selesai sebelum tahap hijau
+      if (/revisi|kekurangan|kurang|pending|belum|menunggu|tunda/.test(s)) {
+        const alertIdx =
+          /loa|visa/.test(s) ? 3 :
+          /submitted|submit|dikirim|interview/.test(s) ? 2 :
+          /translate|terjemah|draft/.test(s) ? 1 : 0;
+        return {
+          stepIndex: alertIdx,
+          allDone: false,
+          isAlert: true,
+          label: clean,
+          badgeClass: "status-badge--warn",
+          notice: "Ada tahapan yang masih menunggu atau memerlukan tindak lanjut. Silakan cek catatan progres di bawah atau hubungi Admin."
+        };
       }
-      if (s.includes("submitted") || s.includes("submit") || s.includes("dikirim") || s.includes("interview")) {
-        return { stepIndex: 2, allDone: false, label: rawStatus, badgeClass: "", notice: "" };
+
+      // 3. Jika teks bebas memuat kata lanjut/proses beserta tahap tertentu (mis. "Review Selesai - Lanjut Translate")
+      if (/lanjut|proses|sedang/.test(s)) {
+        if (/translate|terjemah|draft/.test(s) && !/submitted|submit|dikirim|interview|loa|visa/.test(s)) {
+          return { stepIndex: 1, allDone: false, label: clean, badgeClass: "", notice: "" };
+        }
+        if (/submitted|submit|dikirim|interview/.test(s) && !/loa|visa/.test(s)) {
+          return { stepIndex: 2, allDone: false, label: clean, badgeClass: "", notice: "" };
+        }
       }
-      if (s.includes("translate") || s.includes("terjemah") || s.includes("draft")) {
-        return { stepIndex: 1, allDone: false, label: "Translate", badgeClass: "", notice: "" };
+
+      // 4. Tahapan normal untuk teks bebas di luar dropdown
+      if (/visa|landing|selesai/.test(s) && !/review|translate|submitted|interview/.test(s)) {
+        return { ...exact.selesai, label: clean };
       }
-      if (s.includes("revisi") || s.includes("kekurangan") || s.includes("pending")) {
-        return { stepIndex: 0, allDone: false, isAlert: true, label: rawStatus, badgeClass: "status-badge--warn", notice: "Ada berkas atau data yang memerlukan revisi/lengkapan dari Anda. Silakan cek catatan progres di bawah atau hubungi Admin." };
+      if (/loa|diterima|accepted/.test(s)) {
+        return { ...exact.loa, label: clean };
       }
-      if (s.includes("deferral") || s.includes("ditolak") || s.includes("batal")) {
-        return { stepIndex: 3, allDone: false, isAlert: true, label: rawStatus, badgeClass: "status-badge--warn", notice: "Silakan hubungi Admin ULES melalui WhatsApp untuk pembahasan opsi re-apply / deferral ke intake berikutnya." };
+      if (/submitted|submit|dikirim|interview/.test(s)) {
+        return { stepIndex: 2, allDone: false, label: clean, badgeClass: "", notice: "" };
       }
-      return { stepIndex: 0, allDone: false, label: "Review", badgeClass: "", notice: "" };
+      if (/translate|terjemah|draft/.test(s)) {
+        return { stepIndex: 1, allDone: false, label: clean, badgeClass: "", notice: "" };
+      }
+      return { ...exact.review, label: clean };
     }
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -636,9 +737,12 @@
       const checkBtnText = document.getElementById("checkBtnText");
       const errorBox = document.getElementById("errorBox");
       const resultCard = document.getElementById("resultCard");
+      const resNama = document.getElementById("resNama");
       const copyLinkBtn = document.getElementById("copyLinkBtn");
 
       let lastShareUrl = "";
+      let isLoading = false;
+      let copyResetTimer = null;
 
       function showError(msg) {
         errorBox.textContent = msg;
@@ -649,18 +753,32 @@
         errorBox.classList.remove("show");
       }
 
-      kodeInput.addEventListener("input", () => {
-        kodeInput.value = kodeInput.value.toUpperCase();
+      kodeInput.addEventListener("paste", (e) => {
+        const pasted = (e.clipboardData || window.clipboardData)?.getData("text") || "";
+        if (!pasted) return;
+        e.preventDefault();
+        kodeInput.value = pasted.replace(/\s+/g, "").toUpperCase().slice(0, 32);
       });
+
+      wa4Input.addEventListener("paste", (e) => {
+        const pasted = (e.clipboardData || window.clipboardData)?.getData("text") || "";
+        const digits = pasted.replace(/\D/g, "");
+        if (!digits) return;
+        e.preventDefault();
+        wa4Input.value = digits.length > 4 ? digits.slice(-4) : digits;
+      });
+
       wa4Input.addEventListener("input", () => {
         wa4Input.value = wa4Input.value.replace(/\D/g, "").slice(0, 4);
       });
 
       function renderResult(data, wa4) {
-        const state = mapStatus(data.status);
+        const safeKode = data.kode || "-";
+        const safeStatus = data.status || "Review";
+        const state = mapStatus(safeStatus);
 
-        document.getElementById("resKode").textContent = data.kode || "-";
-        document.getElementById("resNama").textContent = data.nama || "-";
+        document.getElementById("resKode").textContent = safeKode;
+        resNama.textContent = data.nama || "-";
 
         const badge = document.getElementById("resBadge");
         badge.textContent = state.label;
@@ -671,19 +789,22 @@
           notice.textContent = state.notice;
           notice.classList.add("show");
         } else {
+          notice.textContent = "";
           notice.classList.remove("show");
         }
 
         document.querySelectorAll("#stepper .step").forEach((el, idx) => {
           el.classList.remove("is-done", "is-current", "is-alert");
+          el.removeAttribute("aria-current");
           const circle = el.querySelector(".step-circle");
           circle.textContent = String(idx + 1);
 
-          if (state.allDone || idx < state.stepIndex) {
+          if (state.allDone || (state.stepIndex >= 0 && idx < state.stepIndex)) {
             el.classList.add("is-done");
             circle.textContent = "✓";
-          } else if (idx === state.stepIndex) {
+          } else if (state.stepIndex >= 0 && idx === state.stepIndex) {
             el.classList.add(state.isAlert ? "is-alert" : "is-current");
+            el.setAttribute("aria-current", "step");
             if (state.isAlert) circle.textContent = "!";
           }
         });
@@ -695,25 +816,29 @@
         document.getElementById("resUpdated").textContent = data.updatedAt || "-";
         document.getElementById("resCatatan").textContent = data.catatan ? data.catatan : "Belum ada catatan tambahan dari tim ULES.";
 
-        const waMsg = `Halo Admin ULES, saya ingin menanyakan progres aplikasi saya:\n• Kode: ${data.kode}\n• Status di Tracker: ${data.status}\nTerima kasih!`;
+        const waMsg = `Halo Admin ULES, saya ingin menanyakan progres aplikasi saya:\n• Kode: ${safeKode}\n• Status di Tracker: ${safeStatus}\nTerima kasih!`;
         document.getElementById("waFollowUpBtn").href = buildWaUrl(waMsg);
 
-        const baseUrl = window.location.origin + window.location.pathname;
-        lastShareUrl = `${baseUrl}?id=${encodeURIComponent(data.kode)}&wa4=${encodeURIComponent(wa4)}`;
+        const origin = window.location.origin && window.location.origin !== "null" ? window.location.origin : "";
+        const baseUrl = origin + window.location.pathname;
+        lastShareUrl = `${baseUrl}?id=${encodeURIComponent(safeKode)}&wa4=${encodeURIComponent(wa4)}`;
 
         resultCard.classList.add("show");
         resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        resNama.focus({ preventScroll: true });
       }
 
       async function runLookup(kode, wa4) {
+        if (isLoading) return;
         hideError();
         resultCard.classList.remove("show");
 
-        if (!kode || wa4.length !== 4) {
-          showError("Mohon isi Kode Aplikasi dan tepat 4 digit terakhir nomor WhatsApp.");
+        if (!/^[A-Za-z0-9_-]{3,32}$/.test(kode) || wa4.length !== 4) {
+          showError("Mohon isi Kode Aplikasi yang valid dan tepat 4 digit terakhir nomor WhatsApp.");
           return;
         }
 
+        isLoading = true;
         checkBtn.disabled = true;
         checkBtnText.textContent = "Mencari...";
         const spinner = document.createElement("span");
@@ -723,55 +848,59 @@
 
         const url = `${CONFIG.googleSheetApiUrl}?action=track&id=${encodeURIComponent(kode)}&wa4=${encodeURIComponent(wa4)}`;
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 12000);
+        const timer = setTimeout(() => controller.abort(), 15000);
 
         try {
           const res = await fetch(url, { method: "GET", signal: controller.signal });
           if (!res.ok) throw new Error("HTTP " + res.status);
           const json = await res.json();
 
-          if (!json.ok || !json.data) {
-            showError(json.error || "Data aplikasi tidak ditemukan.");
+          if (!json || !json.ok || !json.data) {
+            showError((json && json.error) || "Kode Aplikasi atau 4 digit terakhir nomor WhatsApp tidak cocok.");
             return;
           }
           renderResult(json.data, wa4);
         } catch (err) {
-          showError("Gagal menghubungi server Tracker. Pastikan koneksi stabil dan Web App Apps Script sudah di-deploy ulang sebagai versi terbaru dengan akses 'Anyone'.");
+          if (err && err.name === "AbortError") {
+            showError("Permintaan terlalu lama merespons. Silakan coba beberapa saat lagi.");
+          } else {
+            showError("Server Tracker sedang tidak dapat dihubungi. Silakan cek koneksi Anda atau tanyakan status melalui WhatsApp Admin.");
+          }
         } finally {
           clearTimeout(timer);
-          spinner.remove();
+          if (spinner.parentNode) spinner.remove();
           checkBtn.disabled = false;
           checkBtnText.textContent = "Cek Status";
+          isLoading = false;
         }
       }
 
       form.addEventListener("submit", (e) => {
         e.preventDefault();
-        runLookup(kodeInput.value.trim().toUpperCase(), wa4Input.value.replace(/\D/g, ""));
+        const cleanKode = kodeInput.value.replace(/\s+/g, "").toUpperCase();
+        const cleanWa4 = wa4Input.value.replace(/\D/g, "");
+        kodeInput.value = cleanKode;
+        wa4Input.value = cleanWa4;
+        runLookup(cleanKode, cleanWa4);
       });
 
       copyLinkBtn.addEventListener("click", async () => {
         if (!lastShareUrl) return;
-        const orig = copyLinkBtn.textContent;
-        try {
-          await navigator.clipboard.writeText(lastShareUrl);
-          copyLinkBtn.textContent = "Tautan Berhasil Disalin ✓";
-        } catch (_) {
-          const t = document.createElement("textarea");
-          t.value = lastShareUrl;
-          document.body.appendChild(t);
-          t.select();
-          document.execCommand("copy");
-          t.remove();
-          copyLinkBtn.textContent = "Tautan Berhasil Disalin ✓";
-        }
-        setTimeout(() => { copyLinkBtn.textContent = orig; }, 2200);
+        const ok = await copyPlainText(lastShareUrl);
+        if (copyResetTimer) clearTimeout(copyResetTimer);
+        copyLinkBtn.textContent = ok
+          ? "Tautan Berhasil Disalin ✓"
+          : "Gagal Menyalin — Salin Manual";
+        copyResetTimer = setTimeout(() => {
+          copyLinkBtn.textContent = "Salin Tautan Tracking";
+          copyResetTimer = null;
+        }, 2200);
       });
 
       // Auto-cek bila dibuka dari tautan WhatsApp ?id=TW26-001&wa4=7890
       const qs = new URLSearchParams(window.location.search);
-      const qId = (qs.get("id") || "").trim().toUpperCase();
-      const qWa4 = (qs.get("wa4") || "").replace(/\D/g, "").slice(0, 4);
+      const qId = (qs.get("id") || "").replace(/\s+/g, "").toUpperCase().slice(0, 32);
+      const qWa4 = (qs.get("wa4") || "").replace(/\D/g, "").slice(-4);
       if (qId && qWa4.length === 4) {
         kodeInput.value = qId;
         wa4Input.value = qWa4;
