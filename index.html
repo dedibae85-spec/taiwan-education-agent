@@ -174,7 +174,7 @@
       background-color: var(--bg-page);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     h1, h2, h3, h4 {
@@ -3090,12 +3090,12 @@
             <div class="form-grid">
               <div class="field">
                 <label for="namaLengkap">Nama Lengkap <span class="req">*</span></label>
-                <input type="text" id="namaLengkap" name="namaLengkap" autocomplete="name" placeholder="Contoh: Andi Pratama" required />
+                <input type="text" id="namaLengkap" name="namaLengkap" autocomplete="name" maxlength="120" placeholder="Contoh: Andi Pratama" required />
               </div>
 
               <div class="field">
                 <label for="nomorWa">Nomor WhatsApp <span class="req">*</span></label>
-                <input type="tel" id="nomorWa" name="nomorWa" autocomplete="tel" inputmode="tel" placeholder="Contoh: 081234567890" required />
+                <input type="tel" id="nomorWa" name="nomorWa" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="Contoh: 081234567890" required />
               </div>
 
               <div class="field">
@@ -3121,12 +3121,12 @@
 
               <div class="field">
                 <label for="jurusan">Latar Belakang / Jurusan Terakhir <span class="req">*</span></label>
-                <input type="text" id="jurusan" name="jurusan" placeholder="Contoh: S1 Manajemen / SMA IPA" required />
+                <input type="text" id="jurusan" name="jurusan" maxlength="150" placeholder="Contoh: S1 Manajemen / SMA IPA" required />
               </div>
 
               <div class="field">
                 <label for="ipk">IPK / Nilai Rata-Rata <span class="req">*</span></label>
-                <input type="text" id="ipk" name="ipk" placeholder="Contoh: 3.52 (atau nilai rapor)" required />
+                <input type="text" id="ipk" name="ipk" maxlength="40" placeholder="Contoh: 3.52 (atau nilai rapor)" required />
               </div>
 
               <div class="field field--full">
@@ -3166,7 +3166,7 @@
 
               <div class="field field--full">
                 <label for="catatan">Target Jurusan / Pertanyaan Tambahan <span class="label-optional">(Opsional)</span></label>
-                <textarea id="catatan" name="catatan" placeholder="Contoh: Tertarik jurusan Pendidikan/Manajemen di area Hualien atau Taipei, atau ingin tanya jadwal kelas TOEFL."></textarea>
+                <textarea id="catatan" name="catatan" maxlength="1000" placeholder="Contoh: Tertarik jurusan Pendidikan/Manajemen di area Hualien atau Taipei, atau ingin tanya jadwal kelas TOEFL."></textarea>
               </div>
             </div>
 
@@ -3889,28 +3889,31 @@
 
             if (!response.ok) {
               sheetStatus = "server-error";
+            } else if (!respJson || typeof respJson !== "object") {
+              // HTTP 200 tetapi bukan JSON (mis. halaman HTML error/login Apps Script)
+              sheetStatus = "server-error";
             } else if (
-              respJson &&
-              (respJson.ok === false || respJson.success === false || respJson.status === "error")
+              respJson.ok === false ||
+              respJson.success === false ||
+              respJson.status === "error"
             ) {
               sheetStatus = "server-error";
               if (respJson.message || respJson.error) {
                 serverErrorMsg = String(respJson.message || respJson.error).slice(0, 140);
               }
             } else {
-              const rawCode = respJson && (
+              const rawCode =
                 respJson.kodeAplikasi ??
                 respJson.kode ??
                 respJson.appCode ??
                 respJson.trackerCode ??
                 respJson.id ??
-                (respJson.data && (respJson.data.kodeAplikasi ?? respJson.data.id))
-              );
+                (respJson.data && (respJson.data.kodeAplikasi ?? respJson.data.id));
               const candidateCode = rawCode != null ? String(rawCode).trim() : "";
               if (/^[A-Za-z0-9_-]{3,32}$/.test(candidateCode)) {
                 trackerCode = candidateCode;
               }
-              if (respJson && respJson.wa4 != null) {
+              if (respJson.wa4 != null) {
                 const respWa4 = String(respJson.wa4).replace(/[^\d]/g, "").slice(-4);
                 if (respWa4.length === 4) wa4 = respWa4;
               }
