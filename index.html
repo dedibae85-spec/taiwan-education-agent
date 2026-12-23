@@ -87,6 +87,14 @@
             },
             {
               "@type": "Question",
+              "name": "Bagaimana jika LoA tidak terbit? Apakah DP kembali?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Untuk Paket 2 & 3, pelunasan 50% hanya wajib dibayar setelah Letter of Acceptance (LoA) terbit; bila tidak ada LoA dari semua kampus target, pelunasan tidak ditagih. DP tidak dikembalikan secara tunai, tetapi dapat dialihkan satu kali ke intake berikutnya. Masa berlaku layanan adalah 12 bulan sejak penandatanganan Service Agreement."
+              }
+            },
+            {
+              "@type": "Question",
               "name": "Apa saja biaya yang tidak termasuk dalam paket layanan?",
               "acceptedAnswer": {
                 "@type": "Answer",
@@ -1943,6 +1951,24 @@
       text-align: center;
     }
 
+    .privacy-details {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .privacy-details summary {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .privacy-details p {
+      margin-top: 8px;
+      text-align: left;
+      line-height: 1.6;
+    }
+
     /* Success / Result State */
     .form-result {
       display: none;
@@ -3014,9 +3040,8 @@
                 <label for="simStatus">Status Pendaftar</label>
                 <select id="simStatus">
                   <option value="Umum">Umum</option>
-                  <option value="Alumni Kelas ULES">Alumni Kelas ULES</option>
-                  <option value="Mahasiswa/Alumni UM Palopo">Mahasiswa / Alumni UM Palopo</option>
-                  <option value="Kampus Mitra Lainnya">Kampus Mitra Lainnya</option>
+                  <option value="Alumni Kelas ULES">Alumni Kelas ULES (potongan Rp 500.000)</option>
+                  <option value="Kampus Mitra">Kampus Mitra (potongan Rp 250.000)</option>
                 </select>
               </div>
             </div>
@@ -3133,6 +3158,9 @@
             </h4>
             <ul>
               <li><strong>Sistem Termin (Paket 2 &amp; 3):</strong> Pembayaran dapat dibagi menjadi <strong>DP 50%</strong> saat penandatanganan <em>Service Agreement</em> dan <strong>Pelunasan 50%</strong> setelah <em>Letter of Acceptance</em> (LoA) terbit.</li>
+              <li><strong>Jika LoA Tidak Terbit (Paket 2 &amp; 3):</strong> Pelunasan 50% hanya wajib dibayar setelah <em>Letter of Acceptance</em> (LoA) terbit. Bila tidak ada LoA dari semua kampus target, pelunasan tidak ditagih.</li>
+              <li><strong>Pengalihan DP:</strong> DP tidak dikembalikan secara tunai, tetapi dapat dialihkan satu kali ke <em>intake</em> berikutnya.</li>
+              <li><strong>Masa Berlaku Layanan:</strong> 12 bulan sejak penandatanganan <em>Service Agreement</em>.</li>
               <li><strong>Biaya Eksternal (Exclude):</strong> Harga layanan di atas belum termasuk tiket pesawat, biaya pendaftaran universitas (<em>application fee</em>), legalisir/penerjemah tersumpah (<em>sworn translator</em>), dan biaya pembuatan visa di TETO.</li>
               <li id="paket3QuotaNote" hidden><strong>*Kuota Kampus Paket 3:</strong> Konfirmasi jumlah maksimal kampus target pada saat penandatanganan <em>Service Agreement</em>.</li>
             </ul>
@@ -3140,8 +3168,8 @@
 
           <div class="promo-box">
             <span class="promo-label">Potongan Khusus Alumni &amp; Mitra</span>
-            <h4>Diskon Rp 250.000 – Rp 500.000 (Paket 2 &amp; 3)</h4>
-            <p>Tersedia bagi alumni kelas ULES atau mahasiswa kampus mitra seperti Universitas Muhammadiyah Palopo (UM Palopo). Untuk Paket 1, ketersediaan potongan khusus dikonfirmasi admin. Cantumkan status Anda di formulir asesmen di bawah.</p>
+            <h4>Alumni Kelas ULES Rp 500.000 • Kampus Mitra Rp 250.000 (Paket 2 &amp; 3)</h4>
+            <p>Alumni kelas ULES mendapat potongan <strong>Rp 500.000</strong> dan mahasiswa/alumni kampus mitra mendapat potongan <strong>Rp 250.000</strong> untuk Paket 2 &amp; 3, setelah status diverifikasi admin. Untuk Paket 1, ketersediaan potongan khusus dikonfirmasi admin. Cantumkan status Anda di formulir asesmen di bawah.</p>
           </div>
         </div>
       </div>
@@ -3181,6 +3209,14 @@
               <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             </summary>
             <div class="faq-body">Seluruh layanan berada di bawah payung resmi Universal London English School (ULES) dengan dokumen <em>Service Agreement</em> yang merinci hak, kewajiban, serta ketentuan layanan. Transaksi diarahkan ke rekening resmi lembaga di Indonesia, dan untuk Paket 2 &amp; 3 berlaku sistem termin DP 50% di awal serta pelunasan 50% setelah LoA terbit.</div>
+          </details>
+
+          <details class="faq-item" name="ules-faq">
+            <summary>
+              <span>Bagaimana jika LoA tidak terbit? Apakah DP kembali?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </summary>
+            <div class="faq-body">Untuk Paket 2 &amp; 3, pelunasan 50% hanya wajib dibayar setelah <em>Letter of Acceptance</em> (LoA) terbit; bila tidak ada LoA dari semua kampus target, pelunasan tidak ditagih. DP tidak dikembalikan secara tunai, tetapi dapat dialihkan satu kali ke <em>intake</em> berikutnya. Masa berlaku layanan adalah 12 bulan sejak penandatanganan <em>Service Agreement</em>, dan ketentuan lengkapnya tercantum di dalam dokumen tersebut sebelum pembayaran DP.</div>
           </details>
 
           <details class="faq-item" name="ules-faq">
@@ -3350,9 +3386,8 @@
                       <label for="statusMitra">Status Alumni / Kampus Mitra</label>
                       <select id="statusMitra" name="statusMitra">
                         <option value="Umum">Umum</option>
-                        <option value="Alumni Kelas ULES">Alumni Kelas ULES</option>
-                        <option value="Mahasiswa/Alumni UM Palopo">Mahasiswa / Alumni UM Palopo</option>
-                        <option value="Kampus Mitra Lainnya">Kampus Mitra Lainnya</option>
+                        <option value="Alumni Kelas ULES">Alumni Kelas ULES (potongan Rp 500.000)</option>
+                        <option value="Kampus Mitra">Kampus Mitra (potongan Rp 250.000)</option>
                       </select>
                       <span class="field-hint">Opsional — untuk cek potongan khusus Paket 2 &amp; 3.</span>
                     </div>
@@ -3376,7 +3411,7 @@
               </details>
 
               <div class="mitra-alert" id="mitraAlert" role="status">
-                Anda berpeluang mendapatkan potongan khusus alumni/mitra Rp 250.000 – Rp 500.000 untuk Paket 2 &amp; 3 setelah verifikasi admin (untuk Paket 1 dikonfirmasi terpisah).
+                Anda berpeluang mendapatkan potongan khusus untuk Paket 2 &amp; 3 setelah verifikasi admin: Alumni Kelas ULES Rp 500.000, Kampus Mitra Rp 250.000 (untuk Paket 1 dikonfirmasi terpisah).
               </div>
 
               <div class="form-submit-row">
@@ -3386,7 +3421,11 @@
                     <span id="submitBtnText">Kirim Formulir Asesmen Awal</span>
                   </button>
                 </div>
-                <p class="form-privacy">Data Anda hanya digunakan tim ULES untuk pemetaan studi &amp; tidak dibagikan ke pihak ketiga. Ketentuan layanan &amp; pengembalian dana diatur transparan di dalam <em>Service Agreement</em> sebelum pembayaran DP.</p>
+                <p class="form-privacy">Data Anda hanya digunakan tim ULES untuk pemetaan studi &amp; tindak lanjut konsultasi, dan tidak dijual atau dibagikan ke pihak ketiga untuk pemasaran. Ketentuan layanan &amp; pengembalian dana diatur transparan di dalam <em>Service Agreement</em> sebelum pembayaran DP.</p>
+                <details class="privacy-details">
+                  <summary>Ketentuan Privasi Data Asesmen</summary>
+                  <p>Data yang Anda isi (profil target, nama, nomor WhatsApp, dan detail akademik opsional) tersimpan di sistem asesmen resmi ULES (Google Sheets) dan hanya diakses admin ULES untuk pemetaan peluang kampus/beasiswa, rekomendasi persiapan TOEFL, dan tindak lanjut melalui WhatsApp. Data pendaftar yang tidak melanjutkan layanan disimpan paling lama 12 bulan, kemudian dihapus. Anda dapat meminta penghapusan data lebih awal melalui WhatsApp admin atau email <a href="mailto:ulesplp@gmail.com">ulesplp@gmail.com</a>.</p>
+                </details>
               </div>
             </div>
 
@@ -3547,7 +3586,10 @@
       "Paket 3: VIP Landing All-In (Rp 6.500.000)": { base: 6500000, installment: true, label: "Paket 3" }
     };
 
-    const DISCOUNT_RANGE = { min: 250000, max: 500000 };
+    const DISCOUNT_BY_STATUS = {
+      "Alumni Kelas ULES": 500000,
+      "Kampus Mitra": 250000
+    };
 
     function formatRupiah(value) {
       return new Intl.NumberFormat("id-ID", {
@@ -3719,8 +3761,11 @@
       const mitraAlert = document.getElementById("mitraAlert");
 
       function updateMitraAlert() {
-        const isMitra = statusMitraSelect.value !== "Umum";
-        mitraAlert.classList.toggle("show", isMitra);
+        const discount = DISCOUNT_BY_STATUS[statusMitraSelect.value] || 0;
+        mitraAlert.classList.toggle("show", discount > 0);
+        if (discount > 0) {
+          mitraAlert.textContent = `Status ${statusMitraSelect.value}: Anda berpeluang mendapatkan potongan ${formatRupiah(discount)} untuk Paket 2 & 3 setelah verifikasi admin (untuk Paket 1 dikonfirmasi terpisah).`;
+        }
       }
       statusMitraSelect.addEventListener("change", updateMitraAlert);
       updateMitraAlert();
@@ -3792,7 +3837,7 @@
           simDp.textContent = `${formatRupiah(pkg.base)} (100%)`;
           simFinal.textContent = "Rp 0";
           simNote.textContent = isMitra
-            ? "Paket 1 bertarif tetap upfront (tanpa termin 50%/50%). Diskon alumni/mitra Rp 250.000 – Rp 500.000 berlaku khusus Paket 2 & Paket 3; bila ada potongan khusus kelas/tes ULES untuk Paket 1, nominalnya dikonfirmasi admin."
+            ? "Paket 1 bertarif tetap upfront (tanpa termin 50%/50%). Diskon Alumni Kelas ULES Rp 500.000 dan Kampus Mitra Rp 250.000 berlaku khusus Paket 2 & Paket 3; bila ada potongan khusus kelas/tes ULES untuk Paket 1, nominalnya dikonfirmasi admin."
             : "Paket 1 merupakan biaya konsultasi tetap (upfront fee), tidak menggunakan skema termin 50%/50%.";
           return;
         }
@@ -3800,13 +3845,13 @@
         simDpLabel.textContent = "DP 50% (Kontrak)";
         simFinalLabel.textContent = "Pelunasan 50% (LoA)";
 
-        if (isMitra) {
-          const netMin = pkg.base - DISCOUNT_RANGE.max;
-          const netMax = pkg.base - DISCOUNT_RANGE.min;
-          simTotal.textContent = `${formatRupiah(netMin)} – ${formatRupiah(netMax)}`;
-          simDp.textContent = `${formatRupiah(netMin / 2)} – ${formatRupiah(netMax / 2)}`;
-          simFinal.textContent = `${formatRupiah(netMin / 2)} – ${formatRupiah(netMax / 2)}`;
-          simNote.textContent = `Estimasi setelah potongan khusus alumni/mitra (Rp 250.000 – Rp 500.000) untuk ${pkg.label}. Besaran diskon akhir dikonfirmasi admin setelah verifikasi status.`;
+        const discount = DISCOUNT_BY_STATUS[simStatus.value] || 0;
+        if (discount > 0) {
+          const net = pkg.base - discount;
+          simTotal.textContent = formatRupiah(net);
+          simDp.textContent = formatRupiah(net / 2);
+          simFinal.textContent = formatRupiah(net / 2);
+          simNote.textContent = `Estimasi ${pkg.label} setelah potongan ${simStatus.value} sebesar ${formatRupiah(discount)}. Status alumni/mitra diverifikasi admin sebelum penandatanganan Service Agreement.`;
         } else {
           const half = pkg.base / 2;
           simTotal.textContent = formatRupiah(pkg.base);
