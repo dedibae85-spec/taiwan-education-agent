@@ -1176,6 +1176,19 @@
       color: var(--text-muted);
     }
 
+
+    /* MOE detail (added) */
+    .moe-detail{margin-top:22px;background:#fff;border:1px solid var(--border);border-left:5px solid var(--gold-600,#b8860b);border-radius:var(--radius-md);padding:26px;box-shadow:var(--shadow-sm)}
+    .moe-detail h3{font-size:1.2rem;font-weight:800;margin:6px 0 8px}
+    .moe-detail p{color:var(--text-muted);font-size:.93rem}
+    .moe-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+    .moe-box{padding:14px;border-radius:11px;background:var(--bg-page);border:1px solid var(--border)}
+    .moe-box span{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.03em;color:var(--text-muted);font-weight:700;margin-bottom:4px}
+    .moe-box strong{font-size:.98rem;color:var(--navy-900)}
+    .moe-note{font-size:.83rem!important;border-top:1px dashed var(--border);padding-top:12px}
+    @media(max-width:900px){.moe-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:520px){.moe-grid{grid-template-columns:1fr}.moe-detail{padding:20px}}
+
     /* =============================================
        9. PAKET HARGA LAYANAN & SIMULATOR TERMIN
     ============================================= */
@@ -2920,6 +2933,19 @@
             <p>Skema pembebasan biaya kuliah (<em>tuition waiver</em>) dan/atau tunjangan bulanan langsung dari universitas tujuan berdasarkan prestasi akademik.</p>
           </article>
         </div>
+
+        <article class="moe-detail reveal" id="moe-taiwan-scholarship" aria-label="Detail MOE Taiwan Scholarship">
+          <span class="scholar-tag">Jalur Terpisah dari TaiwanICDF</span>
+          <h3>MOE Taiwan Scholarship — Pendaftaran 2027 via TETO Jakarta</h3>
+          <p>Beasiswa Kementerian Pendidikan (MOE) Taiwan untuk jenjang S1, S2, dan S3. Jalur ini <strong>berbeda dari TaiwanICDF</strong>: aplikasi beasiswa diajukan melalui Divisi Pendidikan TETO Jakarta, sedangkan aplikasi penerimaan universitas diajukan terpisah langsung ke universitas tujuan (hingga <strong>tiga universitas</strong>).</p>
+          <div class="moe-grid">
+            <div class="moe-box"><span>Periode Pendaftaran</span><strong>1 Februari – 31 Maret 2027</strong></div>
+            <div class="moe-box"><span>Saluran Pendaftaran</span><strong>TETO Jakarta + aplikasi universitas terpisah</strong></div>
+            <div class="moe-box"><span>Bantuan Biaya Kuliah</span><strong>Hingga NT$40.000 per semester</strong></div>
+            <div class="moe-box"><span>Tunjangan Bulanan</span><strong>NT$15.000 (S1) · NT$20.000 (S2/S3)</strong></div>
+          </div>
+          <p class="moe-note">Catatan: tanggal, nominal, dan ketentuan lokal di atas mengikuti ketentuan umum MOE dan masih <strong>menunggu pedoman lokal TETO Jakarta untuk siklus 2027</strong> (dijadwalkan terbit paling lambat 31 Januari 2027). Jika pedoman lokal berbeda, ketentuan resmi TETO Jakarta yang berlaku. Kelebihan biaya kuliah di atas NT$40.000 per semester ditanggung penerima, kecuali universitas memberikan potongan.</p>
+        </article>
       </div>
     </section>
 
